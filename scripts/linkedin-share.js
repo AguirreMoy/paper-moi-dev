@@ -88,23 +88,27 @@ async function uploadImageToLinkedIn(imagePath, authorUrn) {
       console.warn(`⚠️ Image not found at ${imagePath}`);
       return null;
     }
-    
+
     console.log(`📤 Initializing image upload for ${imagePath}...`);
     // 1. Initialize upload
-    const initResponse = await axios.post("https://api.linkedin.com/rest/images?action=initializeUpload", {
-      initializeUploadRequest: { owner: authorUrn }
-    }, {
-      headers: {
-        Authorization: `Bearer ${ACCESS_TOKEN}`,
-        "Linkedin-Version": API_VERSION,
-        "X-Restli-Protocol-Version": "2.0.0",
-        "Content-Type": "application/json",
+    const initResponse = await axios.post(
+      "https://api.linkedin.com/rest/images?action=initializeUpload",
+      {
+        initializeUploadRequest: { owner: authorUrn },
       },
-    });
-    
+      {
+        headers: {
+          Authorization: `Bearer ${ACCESS_TOKEN}`,
+          "Linkedin-Version": API_VERSION,
+          "X-Restli-Protocol-Version": "2.0.0",
+          "Content-Type": "application/json",
+        },
+      }
+    );
+
     const uploadUrl = initResponse.data.value.uploadUrl;
     const imageUrn = initResponse.data.value.image;
-    
+
     console.log(`📤 Uploading binary data to LinkedIn...`);
     // 2. Upload binary
     const fileBuffer = fs.readFileSync(imagePath);
@@ -114,7 +118,7 @@ async function uploadImageToLinkedIn(imagePath, authorUrn) {
         "Content-Type": "application/octet-stream",
       },
     });
-    
+
     console.log(`✅ Image uploaded successfully. URN: ${imageUrn}`);
     return imageUrn;
   } catch (error) {
@@ -160,10 +164,11 @@ async function postToLinkedIn(post, authorUrn) {
     : bodyText;
 
   const cta = isTruncated ? "Read the rest here: " : "";
-  
+
   // Helper to escape LinkedIn "Little Text" reserved characters
   // LinkedIn parser truncates text if it encounters unescaped parentheses, brackets, etc.
-  const escapeLinkedInText = (text) => text.replace(/([|{}@\[\]()<>\\*_~])/g, '\\$1');
+  const escapeLinkedInText = text =>
+    text.replace(/([|{}@\[\]()<>\\*_~])/g, "\\$1");
 
   const message = `${escapeLinkedInText(title)}\n\n${escapeLinkedInText(displayBody)}\n\n${cta}${articleUrl}\n\n${hashtags}`;
 
@@ -182,7 +187,7 @@ async function postToLinkedIn(post, authorUrn) {
         source: articleUrl,
         title: title,
         description: formatForLinkedIn(post.data.description).substring(0, 200),
-        ...(thumbnailUrn && { thumbnail: thumbnailUrn })
+        ...(thumbnailUrn && { thumbnail: thumbnailUrn }),
       },
     },
     lifecycleState: "PUBLISHED",
@@ -191,14 +196,18 @@ async function postToLinkedIn(post, authorUrn) {
 
   try {
     console.log(`📤 Posting "${title}" to LinkedIn as ${authorUrn}...`);
-    const response = await axios.post("https://api.linkedin.com/rest/posts", payload, {
-      headers: {
-        Authorization: `Bearer ${ACCESS_TOKEN}`,
-        "Linkedin-Version": API_VERSION,
-        "X-Restli-Protocol-Version": "2.0.0",
-        "Content-Type": "application/json",
-      },
-    });
+    const response = await axios.post(
+      "https://api.linkedin.com/rest/posts",
+      payload,
+      {
+        headers: {
+          Authorization: `Bearer ${ACCESS_TOKEN}`,
+          "Linkedin-Version": API_VERSION,
+          "X-Restli-Protocol-Version": "2.0.0",
+          "Content-Type": "application/json",
+        },
+      }
+    );
 
     const postId = response.headers["x-restli-id"] || response.data.id;
     console.log(`🚀 Successfully posted! Post ID: ${postId}`);

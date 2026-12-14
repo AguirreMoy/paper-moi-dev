@@ -150,31 +150,74 @@ const structuredData = {
 
     <ClientRouter />
 
-    <!-- Minimal inline script to prevent FOUC - sets theme immediately -->
-    <script is:inline>
+    <!-- Minimal inline script to prevent FOUC — color mode + skin -->
+    <script
+      is:inline
+      define:vars={{
+        defaultSkin: SITE.themes.defaultSkin,
+        abTest: SITE.themes.abTest,
+        skinIds: ["paper", "liquid-glass"],
+      }}
+    >
       (function () {
         const initialColorScheme = ""; // "light" | "dark"
         const currentTheme = localStorage.getItem("theme");
+        const root = document.firstElementChild;
 
         function getPreferTheme() {
-          if (currentTheme) return currentTheme;
+          if (currentTheme === "light" || currentTheme === "dark")
+            return currentTheme;
           if (initialColorScheme) return initialColorScheme;
           return window.matchMedia("(prefers-color-scheme: dark)").matches
             ? "dark"
             : "light";
         }
 
+        function isSkin(value) {
+          return skinIds.indexOf(value) !== -1;
+        }
+
+        function getPreferSkin() {
+          try {
+            const params = new URLSearchParams(window.location.search);
+            const fromQuery = params.get("skin");
+            if (isSkin(fromQuery)) {
+              localStorage.setItem("skin", fromQuery);
+              return fromQuery;
+            }
+          } catch {
+            /* ignore */
+          }
+
+          const stored = localStorage.getItem("skin");
+          if (isSkin(stored)) return stored;
+
+          if (abTest) {
+            const assigned =
+              skinIds[Math.floor(Math.random() * skinIds.length)];
+            localStorage.setItem("skin", assigned);
+            return assigned;
+          }
+
+          return defaultSkin;
+        }
+
         const themeValue = getPreferTheme();
+        const skinValue = getPreferSkin();
 
-        // Set theme immediately to prevent flash
-        document.firstElementChild?.setAttribute("data-theme", themeValue);
+        root?.setAttribute("data-theme", themeValue);
+        root?.setAttribute("data-skin", skinValue);
 
-        // Export minimal API for external script
         window.theme = {
           themeValue: themeValue,
+          skinValue: skinValue,
           getTheme: () => window.theme.themeValue,
           setTheme: val => {
             window.theme.themeValue = val;
+          },
+          getSkin: () => window.theme.skinValue,
+          setSkin: val => {
+            window.theme.skinValue = val;
           },
         };
       })();

@@ -1,10 +1,13 @@
 @import "tailwindcss";
 @import "./typography.css";
+@import "./themes/liquid-glass.css";
 
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
+/* Paper skin (default) — classic AstroPaper palette */
 :root,
-html[data-theme="light"] {
+html[data-theme="light"],
+html[data-skin="paper"][data-theme="light"] {
   --background: #fff5f7;
   --foreground: #4a4a4a;
   --accent: #ff9aa2;
@@ -12,7 +15,8 @@ html[data-theme="light"] {
   --border: #ffdac1;
 }
 
-html[data-theme="dark"] {
+html[data-theme="dark"],
+html[data-skin="paper"][data-theme="dark"] {
   --background: #23212d;
   --foreground: #fdfcf0;
   --accent: #ff6f91;

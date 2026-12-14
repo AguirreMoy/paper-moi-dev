@@ -14,5 +14,17 @@ export default [
     },
   },
   { rules: { "no-console": "error" } },
-  { ignores: ["dist/**", ".astro", "public/pagefind/**"] },
+  {
+    ignores: [
+      "dist/**",
+      ".astro",
+      "public/pagefind/**",
+      // Copied verbatim from liquidglass.onemorethink.dev — do not lint/rewrite
+      "src/components/liquid-glass/**",
+    ],
+  },
+  {
+    files: ["scripts/**/*.{js,mjs,cjs}"],
+    rules: { "no-console": "off" },
+  },
 ];

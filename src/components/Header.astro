@@ -7,6 +7,8 @@ import IconArchive from "@/assets/icons/IconArchive.svg";
 import IconSunHigh from "@/assets/icons/IconSunHigh.svg";
 import IconMenuDeep from "@/assets/icons/IconMenuDeep.svg";
 import LinkButton from "./LinkButton.astro";
+import GlassNavMenu from "@/components/glass/GlassNavMenu";
+import GlassThemeControls from "@/components/glass/GlassThemeControls";
 import { SITE } from "@/config";
 import { SKINS } from "@/themes/registry";
 
@@ -22,6 +24,12 @@ const isActive = (path: string) => {
 
   return currentPath === path || currentPathArray[0] === pathArray[0];
 };
+
+const glassNavItems = [
+  { href: "/posts", label: "Posts" },
+  { href: "/tags", label: "Tags" },
+  { href: "/resume", label: "Resume" },
+];
 ---
 
 <a
@@ -56,7 +64,7 @@ const isActive = (path: string) => {
     >
       <button
         id="menu-btn"
-        class="focus-outline self-end p-2 sm:hidden"
+        class="skin-paper-only focus-outline self-end p-2 sm:hidden"
         aria-label="Open Menu"
         aria-expanded="false"
         aria-controls="menu-items"
@@ -67,6 +75,7 @@ const isActive = (path: string) => {
       <ul
         id="menu-items"
         class:list={[
+          "skin-paper-only",
           "mt-4 grid w-44 grid-cols-2 place-content-center gap-2",
           "[&>li>a]:block [&>li>a]:px-4 [&>li>a]:py-3 [&>li>a]:text-center [&>li>a]:font-medium [&>li>a]:hover:text-accent sm:[&>li>a]:px-2 sm:[&>li>a]:py-1",
           "hidden",
@@ -157,6 +166,19 @@ const isActive = (path: string) => {
           )
         }
       </ul>
+
+      {
+        SITE.themes.showSkinSwitcher && (
+          <div class="skin-liquid-only mt-14 flex w-full flex-col items-stretch gap-3 sm:ms-auto sm:mt-0 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:justify-end">
+            <GlassNavMenu
+              client:only="react"
+              items={glassNavItems}
+              archivesHref={SITE.showArchives ? "/archives" : null}
+            />
+            <GlassThemeControls client:only="react" />
+          </div>
+        )
+      }
     </nav>
   </div>
 </header>

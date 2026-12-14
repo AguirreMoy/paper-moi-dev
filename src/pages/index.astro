@@ -6,17 +6,29 @@ import Footer from "@/components/Footer.astro";
 import Socials from "@/components/Socials.astro";
 import LinkButton from "@/components/LinkButton.astro";
 import Card from "@/components/Card.astro";
+import GlassHeroActions from "@/components/glass/GlassHeroActions";
+import GlassPostList from "@/components/glass/GlassPostList";
 import getSortedPosts from "@/utils/getSortedPosts";
+import { getPath } from "@/utils/getPath";
 import IconRss from "@/assets/icons/IconRss.svg";
 import IconArrowRight from "@/assets/icons/IconArrowRight.svg";
 import { SITE } from "@/config";
 import { SOCIALS } from "@/constants";
+import dayjs from "dayjs";
 
 const posts = await getCollection("blog");
 
 const sortedPosts = getSortedPosts(posts);
 const featuredPosts = sortedPosts.filter(({ data }) => data.featured);
 const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
+
+const toGlassPosts = (entries: typeof sortedPosts, limit = entries.length) =>
+  entries.slice(0, limit).map(entry => ({
+    href: getPath(entry.id, entry.filePath),
+    title: entry.data.title,
+    description: entry.data.description,
+    dateLabel: dayjs(entry.data.pubDatetime).format("DD MMM, YYYY"),
+  }));
 ---
 
 <Layout>
@@ -53,7 +65,7 @@ const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
         Naval Surface Warfare Center. I enjoy work in distributed systems, cloud
         infrastructure, and performance tuning.
       </p>
-      <p class="mt-2">
+      <p class="skin-paper-only mt-2">
         Check out my
         <LinkButton
           class="underline decoration-dashed underline-offset-4 hover:text-accent"
@@ -62,6 +74,9 @@ const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
           Resume
         </LinkButton> or read my blog posts below.
       </p>
+      <div class="skin-liquid-only">
+        <GlassHeroActions client:only="react" />
+      </div>
       {
         // only display if at least one social link is enabled
         SOCIALS.length > 0 && (
@@ -83,11 +98,17 @@ const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
           ]}
         >
           <h2 class="text-2xl font-semibold tracking-wide">Featured</h2>
-          <ul>
+          <ul class="skin-paper-only">
             {featuredPosts.map(data => (
               <Card variant="h3" {...data} />
             ))}
           </ul>
+          <div class="skin-liquid-only">
+            <GlassPostList
+              client:only="react"
+              posts={toGlassPosts(featuredPosts)}
+            />
+          </div>
         </section>
       )
     }
@@ -96,17 +117,23 @@ const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
       recentPosts.length > 0 && (
         <section id="recent-posts" class="pt-12 pb-6">
           <h2 class="text-2xl font-semibold tracking-wide">Recent Posts</h2>
-          <ul>
+          <ul class="skin-paper-only">
             {recentPosts.map(
               (data, index) =>
                 index < SITE.postPerIndex && <Card variant="h3" {...data} />
             )}
           </ul>
+          <div class="skin-liquid-only">
+            <GlassPostList
+              client:only="react"
+              posts={toGlassPosts(recentPosts, SITE.postPerIndex)}
+            />
+          </div>
         </section>
       )
     }
 
-    <div class="my-8 text-center">
+    <div class="skin-paper-only my-8 text-center">
       <LinkButton href="/posts/">
         All Posts
         <IconArrowRight class="inline-block rtl:-rotate-180" />

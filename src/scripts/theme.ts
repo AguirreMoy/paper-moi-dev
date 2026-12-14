@@ -110,32 +110,34 @@ function trackPointerForGlass(): void {
   window.addEventListener("pointermove", onMove, { passive: true });
 }
 
-if (window.theme) {
-  window.theme.setPreference = setPreference;
-  window.theme.reflectPreference = reflectPreference;
-  window.theme.setSkinPreference = setSkinPreference;
-  window.theme.getSkin = () => skinValue;
-  window.theme.setSkin = (val: string) => {
-    if (isSkinId(val)) skinValue = val;
-  };
-  window.theme.skinValue = skinValue;
-} else {
-  window.theme = {
-    themeValue,
-    skinValue,
-    setPreference,
-    setSkinPreference,
-    reflectPreference,
-    getTheme: () => themeValue,
-    setTheme: (val: string) => {
-      if (val === LIGHT || val === DARK) themeValue = val;
-    },
-    getSkin: () => skinValue,
-    setSkin: (val: string) => {
-      if (isSkinId(val)) skinValue = val;
-    },
-  };
+function setTheme(val: string): void {
+  if (val === LIGHT || val === DARK) {
+    themeValue = val;
+    if (window.theme) window.theme.themeValue = val;
+  }
 }
+
+function setSkin(val: string): void {
+  if (isSkinId(val)) {
+    skinValue = val;
+    if (window.theme) window.theme.skinValue = val;
+  }
+}
+
+const themeApi = {
+  themeValue,
+  skinValue,
+  setPreference,
+  setSkinPreference,
+  reflectPreference,
+  getTheme: () => themeValue,
+  setTheme,
+  getSkin: () => skinValue,
+  setSkin,
+};
+
+// Always overwrite FOUC stubs so React islands and header buttons share one source of truth
+window.theme = { ...window.theme, ...themeApi };
 
 reflectPreference();
 

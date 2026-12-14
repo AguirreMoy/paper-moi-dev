@@ -20,6 +20,7 @@ export default function GlassPostList({ posts }: Props) {
           <GlassCard className="rounded-[28px] p-5">
             <a
               href={post.href}
+              data-astro-reload
               className="block text-lg font-medium text-accent decoration-dashed underline-offset-4 hover:underline"
             >
               {post.title}

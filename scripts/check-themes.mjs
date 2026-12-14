@@ -211,6 +211,20 @@ for (const key of ["defaultSkin", "showSkinSwitcher", "abTest"]) {
   }
 }
 
+// Liquid-glass navigations must full-reload (WebGL singleton vs Astro swaps)
+const glassRouting = join(root, "src/scripts/glassRouting.ts");
+if (!existsSync(glassRouting)) {
+  fail("Missing src/scripts/glassRouting.ts (full reload under liquid-glass)");
+} else if (!read(glassRouting).includes("astro:before-preparation")) {
+  fail(
+    "glassRouting.ts must intercept astro:before-preparation for liquid-glass"
+  );
+}
+const layoutSrc = read(join(root, "src/layouts/Layout.astro"));
+if (!layoutSrc.includes("glassRouting")) {
+  fail("Layout.astro must load glassRouting.ts");
+}
+
 if (errors.length) {
   console.error("Theme contract check failed:\n");
   for (const err of errors) console.error(`  • ${err}`);

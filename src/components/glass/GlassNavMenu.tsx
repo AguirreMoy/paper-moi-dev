@@ -26,19 +26,21 @@ export default function GlassNavMenu({
       <GlassButtonGroup size="sm">
         {items.map(item => (
           <GlassButtonGroupItem key={item.href} asChild>
-            <a href={item.href}>{item.label}</a>
+            <a href={item.href} data-astro-reload>
+              {item.label}
+            </a>
           </GlassButtonGroupItem>
         ))}
       </GlassButtonGroup>
       {archivesHref && (
         <GlassButton material="clear" size="sm" asChild>
-          <a href={archivesHref} aria-label="Archives">
+          <a href={archivesHref} aria-label="Archives" data-astro-reload>
             Archives
           </a>
         </GlassButton>
       )}
       <GlassButton material="clear" size="sm" asChild>
-        <a href={searchHref} aria-label="Search">
+        <a href={searchHref} aria-label="Search" data-astro-reload>
           Search
         </a>
       </GlassButton>

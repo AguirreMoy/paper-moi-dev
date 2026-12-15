@@ -137,6 +137,11 @@ html[data-skin="liquid-glass"] .glass-chip {
 
 /* Header / nav */
 html[data-skin="liquid-glass"] #top-nav-wrap {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
   background: var(--glass-fill) !important;
   border-color: var(--border) !important;
   border-radius: var(--glass-radius);
@@ -146,6 +151,30 @@ html[data-skin="liquid-glass"] #top-nav-wrap {
   backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
   margin-top: 0.75rem;
   padding-inline: 1rem;
+}
+
+html[data-skin="liquid-glass"] #top-nav-wrap > a {
+  position: static;
+  min-width: 0;
+  padding-block: 0;
+  font-size: clamp(1rem, 4.5vw, 1.25rem);
+  line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (min-width: 640px) {
+  html[data-skin="liquid-glass"] #top-nav-wrap > a {
+    font-size: 1.5rem;
+    line-height: 1;
+  }
+}
+
+html[data-skin="liquid-glass"] #nav-menu {
+  width: auto;
+  flex: 0 0 auto;
+  flex-direction: row;
 }
 
 /* Header scrolls with the page (not sticky / not following). */
@@ -332,4 +361,87 @@ html[data-skin="liquid-glass"] #search .pagefind-ui__search-input {
 
 [data-glass-ready] [data-glass-fallback] [data-glass-marquee] {
   animation: none;
+}
+
+/*
+ * Critical Sweep View Transition layering rules — also injected dynamically by
+ * glass-sweep.ts, kept in the static theme sheet so Astro soft-nav head swaps
+ * can never drop sweep-band / sweep-lean layering between navigations.
+ */
+html[data-sweep] {
+  view-transition-name: root !important;
+}
+
+html[data-sweep] [data-sweep-unnamed] {
+  view-transition-name: none !important;
+}
+
+html[data-sweep] [data-glass-gather] {
+  view-transition-name: sweep-lean !important;
+}
+
+html[data-sweep] [data-sweep-band] {
+  view-transition-name: sweep-band !important;
+}
+
+html[data-sweep] [data-sweep-kept] {
+  view-transition-name: sweep-keep !important;
+}
+
+@keyframes sweep-hold {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+html[data-sweep]::view-transition {
+  pointer-events: none;
+}
+
+html[data-sweep]::view-transition-group(*) {
+  animation: sweep-hold 86400s linear both;
+}
+
+html[data-sweep]::view-transition-image-pair(*) {
+  isolation: auto;
+}
+
+html[data-sweep]::view-transition-old(*),
+html[data-sweep]::view-transition-new(*) {
+  animation: none;
+  mix-blend-mode: normal;
+  opacity: 1;
+}
+
+html[data-sweep]::view-transition-old(root) {
+  z-index: 2;
+}
+
+html[data-sweep]::view-transition-new(root) {
+  z-index: 1;
+}
+
+html[data-sweep]::view-transition-group(sweep-lean) {
+  z-index: 2147483645;
+}
+
+html[data-sweep]::view-transition-group(sweep-band) {
+  z-index: 2147483646;
+}
+
+html[data-sweep]::view-transition-group(sweep-keep) {
+  z-index: 2147483647;
+}
+
+html[data-sweep]::view-transition-old(sweep-lean),
+html[data-sweep]::view-transition-old(sweep-band),
+html[data-sweep]::view-transition-old(sweep-keep) {
+  display: none;
+}
+
+html[data-sweep]::view-transition-old(sweep-keep):only-child {
+  display: block;
 }

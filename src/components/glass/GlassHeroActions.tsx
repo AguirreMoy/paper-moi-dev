@@ -8,6 +8,21 @@ type Props = {
   postsHref?: string;
 };
 
+const warmedRoutes = new Map<string, Promise<void>>();
+
+function ensureRouteWarm(href: string): Promise<void> {
+  const existing = warmedRoutes.get(href);
+  if (existing) return existing;
+  const task = fetch(href, { credentials: "same-origin" })
+    .then(res => res.text())
+    .then(() => undefined)
+    .catch(() => {
+      warmedRoutes.delete(href);
+    });
+  warmedRoutes.set(href, task);
+  return task;
+}
+
 /**
  * Run Astro's soft swap *inside* an already-open View Transition (the kit's
  * sweep). Astro's navigate() always calls document.startViewTransition; nesting
@@ -19,6 +34,7 @@ async function softSwapInsideSweep(href: string): Promise<void> {
     startViewTransition: typeof document.startViewTransition;
   };
   const real = doc.startViewTransition.bind(document);
+  document.documentElement.setAttribute("data-sweep-turning", "");
   doc.startViewTransition = ((update: () => void | Promise<void>) => {
     const done = Promise.resolve().then(() => update());
     return {
@@ -33,6 +49,7 @@ async function softSwapInsideSweep(href: string): Promise<void> {
     await navigate(href);
   } finally {
     doc.startViewTransition = real;
+    document.documentElement.removeAttribute("data-sweep-turning");
   }
 }
 
@@ -49,22 +66,40 @@ export default function GlassHeroActions({
 }: Props) {
   const wrap = useRef<HTMLDivElement>(null);
 
-  // Warm shaders while idle so the first Resume press doesn't drop the wave.
+  // Warm shaders + target route immediately and replay any click that landed
+  // before hydration completed (while the button was still pre-droplet).
   useEffect(() => {
-    const host = wrap.current?.querySelector("[data-glass-host]");
+    const host =
+      wrap.current?.querySelector<HTMLButtonElement>("[data-glass-host]");
     if (!host) return;
-    return warmSweep(host, "top");
-  }, []);
+    host.dataset.resumeHydrated = "true";
+    void ensureRouteWarm(resumeHref);
+    const stopWarm = warmSweep(host, "top");
+
+    let raf = 0;
+    if (host.dataset.resumePendingClick === "true") {
+      delete host.dataset.resumePendingClick;
+      raf = requestAnimationFrame(() => {
+        host.click();
+      });
+    }
+
+    return () => {
+      stopWarm();
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, [resumeHref]);
 
   return (
     <div ref={wrap} className="mt-6 flex flex-wrap items-center gap-3">
       <GlassActionButton
+        data-resume-action=""
         size="md"
         material="tinted"
         className="bg-accent text-background"
         pendingLabel="Opening"
         successLabel="Resume"
-        onAction={() => undefined}
+        onAction={() => ensureRouteWarm(resumeHref)}
         sweep={{
           // Full-page color wave (Sweep docs): gathers at the top, then crosses.
           from: "top",

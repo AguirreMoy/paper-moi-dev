@@ -89,27 +89,6 @@ function reflectPreference(): void {
   }
 }
 
-function trackPointerForGlass(): void {
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduced) return;
-
-  let ticking = false;
-  const onMove = (event: PointerEvent) => {
-    if (skinValue !== "liquid-glass") return;
-    if (ticking) return;
-    ticking = true;
-    window.requestAnimationFrame(() => {
-      const x = (event.clientX / window.innerWidth) * 100;
-      const y = (event.clientY / window.innerHeight) * 100;
-      document.body.style.setProperty("--pointer-x", `${x}%`);
-      document.body.style.setProperty("--pointer-y", `${y}%`);
-      ticking = false;
-    });
-  };
-
-  window.addEventListener("pointermove", onMove, { passive: true });
-}
-
 function setTheme(val: string): void {
   if (val === LIGHT || val === DARK) {
     themeValue = val;
@@ -158,7 +137,6 @@ function setThemeFeature(): void {
 }
 
 setThemeFeature();
-trackPointerForGlass();
 
 document.addEventListener("astro:after-swap", setThemeFeature);
 

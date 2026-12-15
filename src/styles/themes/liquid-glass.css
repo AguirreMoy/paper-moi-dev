@@ -73,21 +73,6 @@ html[data-skin="liquid-glass"] body {
   background-attachment: fixed;
 }
 
-html[data-skin="liquid-glass"] body::before {
-  content: "";
-  pointer-events: none;
-  position: fixed;
-  inset: -20%;
-  z-index: -1;
-  background: radial-gradient(
-    35% 30% at var(--pointer-x, 50%) var(--pointer-y, 30%),
-    color-mix(in oklab, var(--accent) 28%, transparent),
-    transparent 70%
-  );
-  opacity: 0.7;
-  transition: opacity 0.4s ease;
-}
-
 @media (prefers-reduced-motion: no-preference) {
   html[data-skin="liquid-glass"] body {
     animation: liquid-aurora-shift 28s ease-in-out infinite alternate;
@@ -336,4 +321,37 @@ html[data-skin="liquid-glass"] #search .pagefind-ui__search-input {
   html[data-skin="liquid-glass"][data-theme="dark"] #article {
     background: color-mix(in oklab, var(--background) 88%, white);
   }
+}
+
+/*
+ * Critical Liquid Glass kit host rules — also injected by <GlassStyles />, but
+ * Astro soft-nav head swaps can drop React-hoisted <style> tags. Keep these in
+ * the static theme sheet so canvases stay positioned and ready hosts stay clear.
+ */
+@layer components {
+  :where([data-glass-host]) {
+    position: relative;
+    isolation: isolate;
+  }
+}
+
+[data-glass-host],
+[data-glass-anchor] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+[data-glass-host][data-glass-ready] {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+[data-glass-ready] [data-glass-fallback] {
+  visibility: hidden;
+}
+
+[data-glass-ready] [data-glass-fallback] [data-glass-marquee] {
+  animation: none;
 }

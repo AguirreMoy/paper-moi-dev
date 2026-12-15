@@ -1,4 +1,5 @@
 import { GlassCard } from "@/components/glass/liquidGlass";
+import { useGlassNavRemount } from "@/components/glass/useGlassNavRemount";
 
 export type GlassPostItem = {
   href: string;
@@ -11,16 +12,16 @@ type Props = {
   posts: GlassPostItem[];
 };
 
-/** Post listings as Liquid Glass cards (WebGL rim bend). */
+/** Post listings as Liquid Glass cards (WebGL rim bend). Soft Astro nav. */
 export default function GlassPostList({ posts }: Props) {
+  const remount = useGlassNavRemount();
   return (
-    <ul className="mt-4 flex list-none flex-col gap-4 p-0">
+    <ul key={remount} className="mt-4 flex list-none flex-col gap-4 p-0">
       {posts.map(post => (
         <li key={post.href} className="list-none">
           <GlassCard className="rounded-[28px] p-5">
             <a
               href={post.href}
-              data-astro-reload
               className="block text-lg font-medium text-accent decoration-dashed underline-offset-4 hover:underline"
             >
               {post.title}

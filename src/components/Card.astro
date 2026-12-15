@@ -23,7 +23,7 @@ const { title, description, ...props } = data;
     ]}
   >
     <Heading
-      style={{ viewTransitionName: slugifyStr(title.replaceAll(".", "-")) }}
+      style={{ viewTransitionName: slugifyStr(id.replaceAll(".", "-")) }}
     >
       {title}
     </Heading>

@@ -211,18 +211,47 @@ for (const key of ["defaultSkin", "showSkinSwitcher", "abTest"]) {
   }
 }
 
-// Liquid-glass navigations must full-reload (WebGL singleton vs Astro swaps)
+// Soft-nav glass cleanup (full reloads kill bounce and re-fetch fonts)
 const glassRouting = join(root, "src/scripts/glassRouting.ts");
 if (!existsSync(glassRouting)) {
-  fail("Missing src/scripts/glassRouting.ts (full reload under liquid-glass)");
-} else if (!read(glassRouting).includes("astro:before-preparation")) {
-  fail(
-    "glassRouting.ts must intercept astro:before-preparation for liquid-glass"
-  );
+  fail("Missing src/scripts/glassRouting.ts");
+} else {
+  const routing = read(glassRouting);
+  if (routing.includes("window.location.href = href")) {
+    fail("glassRouting.ts must not force full page reloads under liquid-glass");
+  }
+  if (!routing.includes("astro:page-load")) {
+    fail("glassRouting.ts must scrub orphan glass canvases on astro:page-load");
+  }
 }
 const layoutSrc = read(join(root, "src/layouts/Layout.astro"));
 if (!layoutSrc.includes("glassRouting")) {
   fail("Layout.astro must load glassRouting.ts");
+}
+if (
+  read(join(root, "src/components/Header.astro")).includes("transition:persist")
+) {
+  fail(
+    "Header must not transition:persist (breaks WebGL glass into flat pills)"
+  );
+}
+if (
+  !read(join(root, "src/components/glass/GlassHeroActions.tsx")).includes(
+    "softSwapInsideSweep"
+  )
+) {
+  fail(
+    "GlassHeroActions must soft-swap inside the sweep (no nested startViewTransition)"
+  );
+}
+if (
+  !read(join(root, "src/styles/themes/liquid-glass.css")).includes(
+    "[data-glass-host][data-glass-ready]"
+  )
+) {
+  fail(
+    "liquid-glass.css must keep data-glass-ready host rules (survive soft-nav head swaps)"
+  );
 }
 
 if (errors.length) {

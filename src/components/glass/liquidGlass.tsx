@@ -27,7 +27,13 @@ export const GlassActionButton =
       onAction?: () => unknown;
       pendingLabel?: ReactNode;
       successLabel?: ReactNode;
-      sweep?: { change?: () => unknown };
+      sweep?:
+        | boolean
+        | {
+            change?: () => unknown;
+            from?: "top" | "bottom" | "left" | "right" | "center";
+            colors?: readonly string[] | null;
+          };
     }
   >;
 export const GlassTabs = GlassTabsRaw as unknown as ComponentType<
@@ -42,6 +48,7 @@ export const GlassTabs = GlassTabsRaw as unknown as ComponentType<
 >;
 export const GlassBadge = GlassBadgeRaw as unknown as ComponentType<AnyProps>;
 export const GlassCard = GlassCardRaw as unknown as ComponentType<AnyProps>;
+// Button group kept available for future use; nav uses separate GlassButtons.
 export const GlassButtonGroup =
   GlassButtonGroupRaw as unknown as ComponentType<AnyProps>;
 export const GlassButtonGroupItem =

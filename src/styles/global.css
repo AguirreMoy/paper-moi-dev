@@ -74,6 +74,14 @@ html:not([data-skin="liquid-glass"]) .skin-liquid-only {
 
 html[data-skin="liquid-glass"] .skin-paper-only {
   display: none !important;
+  /* Hidden paper cards still register VT names and abort soft navigations. */
+  view-transition-name: none !important;
+}
+
+html[data-skin="liquid-glass"] .skin-paper-only *,
+html[data-skin="liquid-glass"] .skin-paper-only *::before,
+html[data-skin="liquid-glass"] .skin-paper-only *::after {
+  view-transition-name: none !important;
 }
 
 /* Source: https://piccalil.li/blog/a-more-modern-css-reset/ */

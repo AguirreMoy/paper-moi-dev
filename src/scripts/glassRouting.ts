@@ -61,21 +61,38 @@ function scrub(): void {
   });
 }
 
-/** Keep kit Sweep WebGL layers alive across Astro ClientRouter body swaps. */
+/** Keep kit Sweep WebGL layers and live CSSOM style tags alive across Astro ClientRouter swaps. */
 function installSweepPersist(): void {
   document.addEventListener("astro:before-swap", event => {
-    if (!document.documentElement.hasAttribute("data-sweep")) return;
     const next = (event as Event & { newDocument: Document }).newDocument;
 
-    // Incoming document becomes the live one — stamp sweep state onto it.
-    next.documentElement.setAttribute("data-sweep", "");
+    // Persist sweep <style> tags in-place so Astro's swapHeadElements never
+    // detaches them from document.head (detaching destroys CSSOM insertRule rules).
+    const persistPairs: [string, string][] = [
+      ["style[data-sweep-css]", "liquid-sweep-css"],
+      ["style[data-sweep-cut]", "liquid-sweep-cut"],
+    ];
+    for (const [selector, persistId] of persistPairs) {
+      const liveStyle = document.head.querySelector(selector);
+      if (!liveStyle) continue;
+      liveStyle.setAttribute("data-astro-transition-persist", persistId);
+      const placeholder = next.createElement("style");
+      placeholder.setAttribute("data-astro-transition-persist", persistId);
+      next.head.appendChild(placeholder);
+    }
 
-    // Sweep CSS must stay in head for VT layering rules.
-    document
-      .querySelectorAll("style[data-sweep-css], style[data-sweep-cut]")
-      .forEach(style => {
-        next.head.appendChild(style);
-      });
+    const activeSweep =
+      document.documentElement.hasAttribute("data-sweep") ||
+      document.documentElement.hasAttribute("data-sweep-turning");
+    if (!activeSweep) return;
+
+    // Incoming document becomes the live one — stamp sweep state onto it.
+    if (document.documentElement.hasAttribute("data-sweep")) {
+      next.documentElement.setAttribute("data-sweep", "");
+    }
+    if (document.documentElement.hasAttribute("data-sweep-turning")) {
+      next.documentElement.setAttribute("data-sweep-turning", "");
+    }
 
     // Move live canvases into the incoming body (same node → same WebGL context).
     // Do not detach-then-reattach: vt.ready can fire in the gap and kill the wave.
@@ -87,8 +104,36 @@ function installSweepPersist(): void {
   });
 }
 
+/**
+ * If the user clicks the SSR Resume button before its React island finishes
+ * hydrating (while the pill is still in its initial pre-droplet state), record
+ * the intent so GlassHeroActions replays the click with the full sweep on mount.
+ */
+function installPreHydrationResumeClick(): void {
+  document.addEventListener(
+    "click",
+    event => {
+      if (!isLiquidGlass()) return;
+      if (event.button !== 0) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+        return;
+
+      const target = event.target as Element | null;
+      const btn = target?.closest?.(
+        "[data-resume-action]"
+      ) as HTMLButtonElement | null;
+      if (!btn || btn.dataset.resumeHydrated === "true") return;
+
+      event.preventDefault();
+      btn.dataset.resumePendingClick = "true";
+    },
+    true
+  );
+}
+
 function installGlassRouting(): void {
   installSweepPersist();
+  installPreHydrationResumeClick();
   document.addEventListener("astro:page-load", scrub);
   document.addEventListener("astro:after-swap", scrub);
   if (document.readyState !== "loading") scrub();

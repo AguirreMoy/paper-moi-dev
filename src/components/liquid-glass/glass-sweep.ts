@@ -545,7 +545,13 @@ function rename(marked: Set<Element>) {
 //     or the right it is the same wave in a mirror: the pictures are taken mirrored and the canvas
 //     is turned over.
 
-type Wave = { canvas: HTMLCanvasElement; renderer: WaveRenderer; pictures: [HTMLCanvasElement, HTMLCanvasElement]; cut: [CSSStyleRule, CSSStyleRule] | null }
+type Wave = {
+  canvas: HTMLCanvasElement
+  renderer: WaveRenderer
+  pictures: [HTMLCanvasElement, HTMLCanvasElement]
+  cutStyle: HTMLStyleElement | null
+  cut: [CSSStyleRule, CSSStyleRule] | null
+}
 let wave: Wave | null | undefined
 
 /** The screen the wave was tuned on: a point is as many CSS px as this screen is larger. */
@@ -560,9 +566,34 @@ const MOST = 9_000_000
  */
 const AT_ONCE: SweepWave = { anticipation: 0, pull: 0, inhale: 0, gatherGlow: 0, gatherDots: 0 }
 
+/** Ensure sweep layering CSS and live CSSOM clip-path rules remain mounted in document.head. */
+function ensureWaveCss(made: Wave) {
+  bringCss()
+  const sheet = made.cutStyle?.isConnected ? made.cutStyle.sheet : null
+  if (sheet && sheet.cssRules.length >= 2 && made.cut && made.cut[0] === sheet.cssRules[0]) return
+  made.cutStyle?.remove()
+  made.cutStyle = null
+  made.cut = null
+  try {
+    const css = document.createElement('style')
+    css.setAttribute('data-sweep-cut', '')
+    document.head.appendChild(css)
+    const nextSheet = css.sheet
+    if (nextSheet) {
+      nextSheet.insertRule('html[data-sweep]::view-transition-old(root) {}', 0)
+      nextSheet.insertRule('html[data-sweep]::view-transition-new(sweep-lean) {}', 1)
+      made.cutStyle = css
+      made.cut = [nextSheet.cssRules[0] as CSSStyleRule, nextSheet.cssRules[1] as CSSStyleRule]
+    }
+  } catch {}
+}
+
 /** The wave's canvas, its renderer and its two pictures of the page, made on the first sweep. `null`: no WebGL2. */
 function waveOf(): Wave | null {
-  if (wave !== undefined) return wave
+  if (wave !== undefined) {
+    if (wave) ensureWaveCss(wave)
+    return wave
+  }
   wave = null
   const canvas = document.createElement('canvas')
   const renderer = new WaveRenderer(canvas, { alpha: true })
@@ -580,26 +611,15 @@ function waveOf(): Wave | null {
     made.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none'
     return made
   }
-  const made: Wave = { canvas, renderer, pictures: [picture(), picture()], cut: null }
+  const made: Wave = { canvas, renderer, pictures: [picture(), picture()], cutStyle: null, cut: null }
   // A context the GPU took back is made again on the next sweep.
   canvas.addEventListener('webglcontextlost', () => {
     canvas.remove()
     for (const p of made.pictures) p.remove()
     wave = undefined
   })
-  bringCss()
   // Where the old page is cut, written every frame: the old page's picture, and the lean's, which is a picture of it too.
-  try {
-    const css = document.createElement('style')
-    css.setAttribute('data-sweep-cut', '')
-    document.head.appendChild(css)
-    const sheet = css.sheet
-    if (sheet) {
-      sheet.insertRule('html[data-sweep]::view-transition-old(root) {}', 0)
-      sheet.insertRule('html[data-sweep]::view-transition-new(sweep-lean) {}', 1)
-      made.cut = [sheet.cssRules[0] as CSSStyleRule, sheet.cssRules[1] as CSSStyleRule]
-    }
-  } catch {}
+  ensureWaveCss(made)
   wave = made
   return made
 }
@@ -658,6 +678,8 @@ type WaveTurn = Pick<SweepOptions, 'keep' | 'under' | 'span' | 'above' | 'work' 
 /** The page turns behind the wave: the lean and the blow are the band's own, to the number; what crosses the screen after them is the wave. */
 function turnBehindWave({ point, keep, under, span, above, work, change, S, from, colors, taken, engine, w }: WaveTurn) {
   playing = true
+  finishIdleTail = null
+  ensureWaveCss(w)
   // What was pressed takes no second press until the page has turned. (It gets the focus back if it had it.)
   const pressed = keep instanceof HTMLElement ? keep : null
   const focused = pressed?.contains(document.activeElement) ? (document.activeElement as HTMLElement) : null
@@ -801,6 +823,18 @@ function turnBehindWave({ point, keep, under, span, above, work, change, S, from
   const uncut = () => {
     for (const rule of w.cut ?? []) rule.style.clipPath = ''
   }
+  const finish = () => {
+    if (finishIdleTail === finish) finishIdleTail = null
+    lean?.end()
+    lean = null
+    sunk.end()
+    transition?.skipTransition()
+    uncut()
+    if (!renderer.lost) renderer.clear()
+    canvas.remove()
+    playing = false
+    giveBack()
+  }
   /** The old page goes, and the lean with it: only the transition's cut keeps the new page clear of them. From here on the wave bends the new page alone. */
   const leave = () => {
     const early = !!transition && !front.hasCleared
@@ -808,6 +842,7 @@ function turnBehindWave({ point, keep, under, span, above, work, change, S, from
     lean?.end()
     lean = null
     giveBack()
+    if (playing) finishIdleTail = finish
     if (early && two) {
       two = false
       take(1, 'content')
@@ -826,6 +861,7 @@ function turnBehindWave({ point, keep, under, span, above, work, change, S, from
     root.removeAttribute('data-sweep')
     rename(unnamed)
     keep?.removeAttribute('data-sweep-kept')
+    if (playing) finishIdleTail = finish
     // (Ended by the browser itself while the wave ran: the old page has gone all the same.)
     if (phase === 'run') leave()
   }
@@ -844,6 +880,7 @@ function turnBehindWave({ point, keep, under, span, above, work, change, S, from
     })
   const turn = () => {
     phase = 'turn'
+    ensureWaveCss(w)
     // The page under the lean is about to be another page: its picture stays as it is.
     lean?.still()
     take(0, 'content')
@@ -857,6 +894,7 @@ function turnBehindWave({ point, keep, under, span, above, work, change, S, from
     const vt = document.startViewTransition(async () => {
       changed = Promise.resolve().then(change)
       late = !(await Promise.race([changed.then(() => true, () => true), wait(FREEZE).then(() => false)]))
+      ensureWaveCss(w)
       // The new page is there, under the browser's picture of the old one: its own picture is taken now.
       if (!late) {
         two = take(1, 'revealed')
@@ -887,17 +925,6 @@ function turnBehindWave({ point, keep, under, span, above, work, change, S, from
     )
   }
 
-  const finish = () => {
-    lean?.end()
-    lean = null
-    sunk.end()
-    transition?.skipTransition()
-    uncut()
-    if (!renderer.lost) renderer.clear()
-    canvas.remove()
-    playing = false
-    giveBack()
-  }
   // (The page is given the time it takes to lean in, however soon the work is done.)
   Promise.all([work, wait(plain ? 0 : S.gather)]).then(after).then(
     () => {
@@ -944,7 +971,7 @@ function turnBehindWave({ point, keep, under, span, above, work, change, S, from
         }
       }
     } else if (phase === 'run') {
-      if (renderer.lost) {
+      if (renderer.lost || !canvas.isConnected) {
         finish()
         return false
       }
@@ -1064,6 +1091,7 @@ function veilOf({ zone, along, lag, center, sideways, far }: { zone: number; alo
 }
 
 let playing = false
+let finishIdleTail: (() => void) | null = null
 
 /** Whether a sweep can play here and now: not on a hidden page, not under reduced motion, and with view transitions. */
 const canSweep = () => typeof document !== 'undefined' && !document.hidden && typeof document.startViewTransition === 'function' && !matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -1163,6 +1191,8 @@ export function sweepPage({ at: point, keep, under = keep, span, above, tune, wo
   const S = { ...SWEEP, ...tune }
   const from = own.from ?? S.from
   const given = own.colors !== undefined ? own.colors : S.colors
+  // If a previous sweep already finished turning the page and is only fading its post-transition afterglow, retire it so this press sweeps.
+  if (playing && finishIdleTail) finishIdleTail()
   // A slide may have the page leaning already: that lean is this sweep's from here on.
   const taken = pulled
   pulled = null
@@ -1175,7 +1205,9 @@ export function sweepPage({ at: point, keep, under = keep, span, above, tune, wo
     taken?.lean.end()
     return false
   }
+  bringCss()
   playing = true
+  finishIdleTail = null
   // What was pressed takes no second press until the turn is over. (It gets the focus back if it had it.)
   const pressed = keep instanceof HTMLElement ? keep : null
   const focused = pressed?.contains(document.activeElement) ? (document.activeElement as HTMLElement) : null
@@ -1323,6 +1355,19 @@ export function sweepPage({ at: point, keep, under = keep, span, above, tune, wo
   let clips: Animation[] = []
   /** What carries a view transition name of its own, on either page (`unname`). */
   const unnamed = new Set<Element>()
+  const finish = () => {
+    if (finishIdleTail === finish) finishIdleTail = null
+    lean?.end()
+    lean = null
+    sunk.end()
+    transition?.skipTransition()
+    canvas.remove()
+    playing = false
+    if (pressed) {
+      pressed.inert = false
+      if (focused?.isConnected && document.activeElement === document.body) focused.focus({ preventScroll: true })
+    }
+  }
   /**
    * The old page goes, and the lean with it, however far in the page still is: the lean is a
    * picture of the old page, and only the transition's cut keeps the new page clear of it. (A page
@@ -1332,6 +1377,7 @@ export function sweepPage({ at: point, keep, under = keep, span, above, tune, wo
     transition?.skipTransition()
     lean?.end()
     lean = null
+    if (playing) finishIdleTail = finish
   }
   const release = (event: Event) => {
     leave()
@@ -1346,6 +1392,7 @@ export function sweepPage({ at: point, keep, under = keep, span, above, tune, wo
     root.removeAttribute('data-sweep')
     rename(unnamed)
     keep?.removeAttribute('data-sweep-kept')
+    if (playing) finishIdleTail = finish
     // (Ended by the browser itself while the band ran: the old page has gone all the same.)
     if (phase === 'run') leave()
   }
@@ -1358,6 +1405,7 @@ export function sweepPage({ at: point, keep, under = keep, span, above, tune, wo
   /** The pages are swapped inside a view transition, and the band runs once its pictures are up. */
   const turn = () => {
     phase = 'turn'
+    bringCss()
     // The page under the lean is about to be another page: its picture stays as it is.
     lean?.still()
     unname(unnamed)
@@ -1369,6 +1417,7 @@ export function sweepPage({ at: point, keep, under = keep, span, above, tune, wo
     const vt = document.startViewTransition(async () => {
       changed = Promise.resolve().then(change)
       late = !(await Promise.race([changed.then(() => true, () => true), wait(FREEZE).then(() => false)]))
+      bringCss()
       if (!late) unname(unnamed)
     })
     transition = vt
@@ -1441,18 +1490,6 @@ export function sweepPage({ at: point, keep, under = keep, span, above, tune, wo
     )
   }
 
-  const finish = () => {
-    lean?.end()
-    lean = null
-    sunk.end()
-    transition?.skipTransition()
-    canvas.remove()
-    playing = false
-    if (pressed) {
-      pressed.inert = false
-      if (focused?.isConnected && document.activeElement === document.body) focused.focus({ preventScroll: true })
-    }
-  }
   // (The page is given the time it takes to lean in, however soon the work is done.)
   Promise.all([work, wait(S.gather)]).then(after).then(
     () => {
@@ -1490,6 +1527,10 @@ export function sweepPage({ at: point, keep, under = keep, span, above, tune, wo
         if (k >= 1) turn()
       }
     } else if (phase === 'run') {
+      if (!canvas.isConnected) {
+        finish()
+        return false
+      }
       const since = time - runAt
       const k = clamp(since / S.run)
       const go = Math.max(0, 1 - since / S.release) ** 2
@@ -1594,8 +1635,8 @@ export function warmSweep(control?: Element, from: SweepFrom = SWEEP.from): () =
     if (steps.length) later()
   }
   const later = () => {
-    if (typeof requestIdleCallback === 'function') idle = requestIdleCallback(next, { timeout: 2000 })
-    else timer = window.setTimeout(next, 120)
+    if (typeof requestIdleCallback === 'function') idle = requestIdleCallback(next, { timeout: 150 })
+    else timer = window.setTimeout(next, 60)
   }
   later()
   return () => {

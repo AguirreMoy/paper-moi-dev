@@ -148,9 +148,9 @@ html[data-skin="liquid-glass"] #top-nav-wrap {
   padding-inline: 1rem;
 }
 
+/* Header scrolls with the page (not sticky / not following). */
 html[data-skin="liquid-glass"] header.app-layout {
-  position: sticky;
-  top: 0;
+  position: relative;
   z-index: 40;
   padding-bottom: 0.25rem;
 }
@@ -165,33 +165,11 @@ html[data-skin="liquid-glass"] .progress-bar {
   box-shadow: 0 0 12px color-mix(in oklab, var(--accent) 55%, transparent);
 }
 
-/* Post cards */
+/* Paper Card.astro fallback under liquid skin — prefer GlassPostList islands.
+   Do not fight kit GlassCard WebGL with CSS hover lifts. */
 html[data-skin="liquid-glass"] .glass-card {
   list-style: none;
   margin-block: 1rem;
-  padding: 1.1rem 1.25rem;
-  transition:
-    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.35s ease,
-    background 0.35s ease;
-}
-
-html[data-skin="liquid-glass"] .glass-card:hover {
-  background: var(--glass-fill-strong);
-  transform: translateY(-2px) scale(1.01);
-  box-shadow:
-    0 18px 50px rgb(15 23 42 / 0.16),
-    var(--glass-inset);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html[data-skin="liquid-glass"] .glass-card {
-    transition: none;
-  }
-
-  html[data-skin="liquid-glass"] .glass-card:hover {
-    transform: none;
-  }
 }
 
 /* Hero + section frames */

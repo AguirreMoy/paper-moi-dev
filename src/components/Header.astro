@@ -7,8 +7,7 @@ import IconArchive from "@/assets/icons/IconArchive.svg";
 import IconSunHigh from "@/assets/icons/IconSunHigh.svg";
 import IconMenuDeep from "@/assets/icons/IconMenuDeep.svg";
 import LinkButton from "./LinkButton.astro";
-import GlassNavMenu from "@/components/glass/GlassNavMenu";
-import GlassThemeControls from "@/components/glass/GlassThemeControls";
+import GlassHeaderChrome from "@/components/glass/GlassHeaderChrome";
 import { SITE } from "@/config";
 import { SKINS } from "@/themes/registry";
 
@@ -169,13 +168,12 @@ const glassNavItems = [
 
       {
         SITE.themes.showSkinSwitcher && (
-          <div class="skin-liquid-only mt-14 flex w-full flex-col items-stretch gap-3 sm:ms-auto sm:mt-0 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:justify-end">
-            <GlassNavMenu
+          <div class="skin-liquid-only mt-14 flex w-full justify-end sm:ms-auto sm:mt-0 sm:w-auto">
+            <GlassHeaderChrome
               client:load
               items={glassNavItems}
               archivesHref={SITE.showArchives ? "/archives" : null}
             />
-            <GlassThemeControls client:load />
           </div>
         )
       }

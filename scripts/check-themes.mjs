@@ -181,10 +181,9 @@ if (!existsSync(kitIndex)) {
 const islandDir = join(root, "src/components/glass");
 const requiredIslands = [
   "liquidGlass.tsx",
-  "GlassThemeControls.tsx",
+  "GlassHeaderChrome.tsx",
   "GlassHeroActions.tsx",
   "GlassPostList.tsx",
-  "GlassNavMenu.tsx",
 ];
 for (const file of requiredIslands) {
   const full = join(islandDir, file);
@@ -203,12 +202,29 @@ for (const file of requiredIslands) {
   }
 }
 
-// Config still exposes A/B + switcher knobs
+// Config still exposes A/B + switcher knobs; Liquid Glass is the site default
 const configSrc = read(join(root, "src/config.ts"));
 for (const key of ["defaultSkin", "showSkinSwitcher", "abTest"]) {
   if (!configSrc.includes(key)) {
     fail(`SITE.themes in config.ts must expose ${key}`);
   }
+}
+if (!/defaultSkin:\s*"liquid-glass"/.test(configSrc)) {
+  fail('SITE.themes.defaultSkin must be "liquid-glass"');
+}
+
+const headerSrc = read(join(root, "src/components/Header.astro"));
+if (!headerSrc.includes("GlassHeaderChrome")) {
+  fail("Header.astro must mount GlassHeaderChrome under liquid-glass");
+}
+const chromeSrc = read(join(islandDir, "GlassHeaderChrome.tsx"));
+if (
+  !chromeSrc.includes("GlassButtonGroup") ||
+  !chromeSrc.includes("GlassMenu")
+) {
+  fail(
+    "GlassHeaderChrome must use GlassButtonGroup + GlassMenu for site chrome"
+  );
 }
 
 // Soft-nav glass cleanup (full reloads kill bounce and re-fetch fonts)
@@ -243,6 +259,13 @@ if (
   fail(
     "GlassHeroActions must soft-swap inside the sweep (no nested startViewTransition)"
   );
+}
+if (
+  !read(join(root, "src/scripts/glassRouting.ts")).includes(
+    "installSweepPersist"
+  )
+) {
+  fail("glassRouting.ts must persist Sweep overlays across Astro body swaps");
 }
 if (
   !read(join(root, "src/styles/themes/liquid-glass.css")).includes(

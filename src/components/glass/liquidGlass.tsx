@@ -10,6 +10,7 @@ import {
   GlassButton as GlassButtonRaw,
   GlassButtonGroup as GlassButtonGroupRaw,
   GlassButtonGroupItem as GlassButtonGroupItemRaw,
+  GlassButtonGroupSeparator as GlassButtonGroupSeparatorRaw,
   GlassCard as GlassCardRaw,
   GlassTabs as GlassTabsRaw,
 } from "@/components/liquid-glass";
@@ -48,8 +49,9 @@ export const GlassTabs = GlassTabsRaw as unknown as ComponentType<
 >;
 export const GlassBadge = GlassBadgeRaw as unknown as ComponentType<AnyProps>;
 export const GlassCard = GlassCardRaw as unknown as ComponentType<AnyProps>;
-// Button group kept available for future use; nav uses separate GlassButtons.
 export const GlassButtonGroup =
   GlassButtonGroupRaw as unknown as ComponentType<AnyProps>;
 export const GlassButtonGroupItem =
   GlassButtonGroupItemRaw as unknown as ComponentType<AnyProps>;
+export const GlassButtonGroupSeparator =
+  GlassButtonGroupSeparatorRaw as unknown as ComponentType<AnyProps>;

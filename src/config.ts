@@ -30,7 +30,7 @@ export const SITE = {
    * - Override anytime with ?skin=paper or ?skin=liquid-glass
    */
   themes: {
-    defaultSkin: "paper" as SkinId,
+    defaultSkin: "liquid-glass" as SkinId,
     showSkinSwitcher: true,
     abTest: false,
   },

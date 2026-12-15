@@ -75,7 +75,7 @@ const toGlassPosts = (entries: typeof sortedPosts, limit = entries.length) =>
         </LinkButton> or read my blog posts below.
       </p>
       <div class="skin-liquid-only">
-        <GlassHeroActions client:only="react" />
+        <GlassHeroActions client:load />
       </div>
       {
         // only display if at least one social link is enabled
@@ -104,10 +104,7 @@ const toGlassPosts = (entries: typeof sortedPosts, limit = entries.length) =>
             ))}
           </ul>
           <div class="skin-liquid-only">
-            <GlassPostList
-              client:only="react"
-              posts={toGlassPosts(featuredPosts)}
-            />
+            <GlassPostList client:load posts={toGlassPosts(featuredPosts)} />
           </div>
         </section>
       )
@@ -125,7 +122,7 @@ const toGlassPosts = (entries: typeof sortedPosts, limit = entries.length) =>
           </ul>
           <div class="skin-liquid-only">
             <GlassPostList
-              client:only="react"
+              client:load
               posts={toGlassPosts(recentPosts, SITE.postPerIndex)}
             />
           </div>

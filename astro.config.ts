@@ -69,6 +69,8 @@ export default defineConfig({
         fallbacks: ["monospace"],
         weights: [300, 400, 500, 600, 700],
         styles: ["normal", "italic"],
+        // Avoid FOUT: wait briefly for the face instead of swapping mid-paint.
+        display: "block",
       },
     ],
   },

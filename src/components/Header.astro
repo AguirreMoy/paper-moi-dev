@@ -171,11 +171,11 @@ const glassNavItems = [
         SITE.themes.showSkinSwitcher && (
           <div class="skin-liquid-only mt-14 flex w-full flex-col items-stretch gap-3 sm:ms-auto sm:mt-0 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:justify-end">
             <GlassNavMenu
-              client:only="react"
+              client:load
               items={glassNavItems}
               archivesHref={SITE.showArchives ? "/archives" : null}
             />
-            <GlassThemeControls client:only="react" />
+            <GlassThemeControls client:load />
           </div>
         )
       }

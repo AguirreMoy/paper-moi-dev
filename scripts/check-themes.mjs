@@ -253,6 +253,15 @@ if (
     "liquid-glass.css must keep data-glass-ready host rules (survive soft-nav head swaps)"
   );
 }
+const layoutFonts = read(join(root, "src/layouts/Layout.astro"));
+if (!layoutFonts.includes("preload={[") || layoutFonts.includes("weight:")) {
+  fail(
+    "Layout Font must preload latin faces without per-weight filters"
+  );
+}
+if (!read(join(root, "astro.config.ts")).includes('display: "block"')) {
+  fail('astro.config fonts must set display: "block" to avoid FOUT');
+}
 
 if (errors.length) {
   console.error("Theme contract check failed:\n");

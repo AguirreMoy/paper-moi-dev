@@ -1,10 +1,13 @@
 @import "tailwindcss";
 @import "./typography.css";
+@import "./themes/liquid-glass.css";
 
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
+/* Paper skin (default) — classic AstroPaper palette */
 :root,
-html[data-theme="light"] {
+html[data-theme="light"],
+html[data-skin="paper"][data-theme="light"] {
   --background: #fff5f7;
   --foreground: #4a4a4a;
   --accent: #ff9aa2;
@@ -12,7 +15,8 @@ html[data-theme="light"] {
   --border: #ffdac1;
 }
 
-html[data-theme="dark"] {
+html[data-theme="dark"],
+html[data-skin="paper"][data-theme="dark"] {
   --background: #23212d;
   --foreground: #fdfcf0;
   --accent: #ff6f91;
@@ -61,6 +65,23 @@ html[data-theme="dark"] {
 
 .active-nav {
   @apply underline decoration-wavy decoration-2 underline-offset-8;
+}
+
+/* Skin-gated UI: Paper chrome vs Liquid Glass WebGL chrome */
+html:not([data-skin="liquid-glass"]) .skin-liquid-only {
+  display: none !important;
+}
+
+html[data-skin="liquid-glass"] .skin-paper-only {
+  display: none !important;
+  /* Hidden paper cards still register VT names and abort soft navigations. */
+  view-transition-name: none !important;
+}
+
+html[data-skin="liquid-glass"] .skin-paper-only *,
+html[data-skin="liquid-glass"] .skin-paper-only *::before,
+html[data-skin="liquid-glass"] .skin-paper-only *::after {
+  view-transition-name: none !important;
 }
 
 /* Source: https://piccalil.li/blog/a-more-modern-css-reset/ */

@@ -12,3 +12,8 @@
 !.prettierrc
 !eslint.config.js
 !README.md
+!vitest.config.ts
+!scripts/
+
+# Liquid Glass kit must stay verbatim (shader/spring constants)
+src/components/liquid-glass/**

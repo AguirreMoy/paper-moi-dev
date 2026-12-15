@@ -1,12 +1,15 @@
 ---
 import IconX from "@/assets/icons/IconX.svg";
 import IconMoon from "@/assets/icons/IconMoon.svg";
+import IconGlass from "@/assets/icons/IconGlass.svg";
 import IconSearch from "@/assets/icons/IconSearch.svg";
 import IconArchive from "@/assets/icons/IconArchive.svg";
 import IconSunHigh from "@/assets/icons/IconSunHigh.svg";
 import IconMenuDeep from "@/assets/icons/IconMenuDeep.svg";
 import LinkButton from "./LinkButton.astro";
+import GlassHeaderChrome from "@/components/glass/GlassHeaderChrome";
 import { SITE } from "@/config";
+import { SKINS } from "@/themes/registry";
 
 const { pathname } = Astro.url;
 
@@ -20,6 +23,12 @@ const isActive = (path: string) => {
 
   return currentPath === path || currentPathArray[0] === pathArray[0];
 };
+
+const glassNavItems = [
+  { href: "/posts", label: "Posts" },
+  { href: "/tags", label: "Tags" },
+  { href: "/resume", label: "Resume" },
+];
 ---
 
 <a
@@ -54,7 +63,7 @@ const isActive = (path: string) => {
     >
       <button
         id="menu-btn"
-        class="focus-outline self-end p-2 sm:hidden"
+        class="skin-paper-only focus-outline self-end p-2 sm:hidden"
         aria-label="Open Menu"
         aria-expanded="false"
         aria-controls="menu-items"
@@ -65,6 +74,7 @@ const isActive = (path: string) => {
       <ul
         id="menu-items"
         class:list={[
+          "skin-paper-only",
           "mt-4 grid w-44 grid-cols-2 place-content-center gap-2",
           "[&>li>a]:block [&>li>a]:px-4 [&>li>a]:py-3 [&>li>a]:text-center [&>li>a]:font-medium [&>li>a]:hover:text-accent sm:[&>li>a]:px-2 sm:[&>li>a]:py-1",
           "hidden",
@@ -121,6 +131,24 @@ const isActive = (path: string) => {
           </LinkButton>
         </li>
         {
+          SITE.themes.showSkinSwitcher && SKINS.length > 1 && (
+            <li class="col-span-1 flex items-center justify-center">
+              <button
+                id="skin-btn"
+                class="focus-outline relative flex size-12 items-center justify-center p-3 sm:size-8 sm:p-1 hover:[&>svg]:stroke-accent"
+                title="Switch visual theme"
+                aria-label="Theme skin"
+                aria-live="polite"
+              >
+                <IconGlass class="size-5 sm:size-4" />
+                <span data-skin-label class="sr-only">
+                  {SITE.themes.defaultSkin}
+                </span>
+              </button>
+            </li>
+          )
+        }
+        {
           SITE.lightAndDarkMode && (
             <li class="col-span-1 flex items-center justify-center">
               <button
@@ -137,6 +165,18 @@ const isActive = (path: string) => {
           )
         }
       </ul>
+
+      {
+        SITE.themes.showSkinSwitcher && (
+          <div class="skin-liquid-only mt-14 flex w-full justify-end sm:ms-auto sm:mt-0 sm:w-auto">
+            <GlassHeaderChrome
+              client:load
+              items={glassNavItems}
+              archivesHref={SITE.showArchives ? "/archives" : null}
+            />
+          </div>
+        )
+      }
     </nav>
   </div>
 </header>

@@ -49,7 +49,7 @@ const backUrl = SITE.showBackButton ? `${Astro.url.pathname}` : "/";
       const search = new PagefindUI({
         element: "#pagefind-search",
         showImages: false,
-        showSubResults: true,
+        showSubResults: false,
         processTerm: function (term: string) {
           params.set("q", term); // Update the `q` parameter in the URL
           history.replaceState(history.state, "", "?" + params.toString()); // Push the new URL without reloading
@@ -147,6 +147,40 @@ const backUrl = SITE.showBackButton ? `${Astro.url.pathname}` : "/";
         transparent
       );
       z-index: 2;
+    }
+
+    .pagefind-ui__results {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+    }
+
+    .pagefind-ui__result {
+      margin: 0;
+      padding: 1rem 1.15rem;
+      border: 1px solid var(--border);
+      border-radius: 1.25rem;
+      background: color-mix(in oklab, var(--background) 88%, white);
+    }
+
+    .pagefind-ui__result-inner {
+      margin-top: 0;
+    }
+
+    .pagefind-ui__result-title {
+      font-size: 1.05rem;
+    }
+
+    .pagefind-ui__result-excerpt {
+      min-width: 0;
+      margin-top: 0.35rem;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .pagefind-ui__result-nested {
+      display: none;
     }
 
     .pagefind-ui__result-title a {

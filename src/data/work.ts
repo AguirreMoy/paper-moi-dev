@@ -88,14 +88,4 @@ export const ELSEWHERE = [
     href: "https://www.linkedin.com/in/moises-aguirre",
     detail: "Roles, posts, and professional updates",
   },
-  {
-    label: "Kubernetes workshop",
-    href: "/posts/kube-state-metrics-workshop/",
-    detail: "AKS + kube-state-metrics + Prometheus guide",
-  },
-  {
-    label: "Philosophies",
-    href: "/philosophies/",
-    detail: "How I decide what to build and what to skip",
-  },
 ] as const;

@@ -4,7 +4,6 @@ import { Image } from "astro:assets";
 import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
-import Socials from "@/components/Socials.astro";
 import LinkButton from "@/components/LinkButton.astro";
 import Card from "@/components/Card.astro";
 import SelectedWork from "@/components/SelectedWork.astro";
@@ -13,10 +12,7 @@ import GlassHeroActions from "@/components/glass/GlassHeroActions";
 import GlassPostList from "@/components/glass/GlassPostList";
 import getSortedPosts from "@/utils/getSortedPosts";
 import { getPath } from "@/utils/getPath";
-import IconArrowRight from "@/assets/icons/IconArrowRight.svg";
 import portrait from "@/assets/images/portrait.jpg";
-import { SITE } from "@/config";
-import { SOCIALS } from "@/constants";
 import { SELECTED_WORK } from "@/data/work";
 import dayjs from "dayjs";
 
@@ -32,9 +28,6 @@ const featuredIds = [
 const orderedFeatured = featuredIds
   .map(id => sortedPosts.find(p => p.id === id && p.data.featured))
   .filter((p): p is (typeof sortedPosts)[number] => Boolean(p));
-
-const featuredSet = new Set(orderedFeatured.map(p => p.id));
-const recentPosts = sortedPosts.filter(p => !featuredSet.has(p.id));
 
 const toGlassPosts = (entries: typeof sortedPosts, limit = entries.length) =>
   entries.slice(0, limit).map(entry => ({
@@ -91,24 +84,10 @@ const toGlassPosts = (entries: typeof sortedPosts, limit = entries.length) =>
         >
           Resume
         </LinkButton>
-        <span class="opacity-50">·</span>
-        <LinkButton
-          class="underline decoration-dashed underline-offset-4 hover:text-accent"
-          href="mailto:moises@moi.dev"
-        >
-          Email me
-        </LinkButton>
       </p>
       <div class="skin-liquid-only">
         <GlassHeroActions client:load />
       </div>
-      {
-        SOCIALS.length > 0 && (
-          <div class="mt-5 flex items-center gap-3">
-            <Socials />
-          </div>
-        )
-      }
     </section>
 
     <section
@@ -132,14 +111,18 @@ const toGlassPosts = (entries: typeof sortedPosts, limit = entries.length) =>
 
     {
       orderedFeatured.length > 0 && (
-        <section
-          id="featured"
-          class:list={[
-            "pt-12 pb-6",
-            { "border-b border-border": recentPosts.length > 0 },
-          ]}
-        >
-          <h2 class="text-2xl font-semibold tracking-wide">Selected writing</h2>
+        <section id="featured" class="border-b border-border pt-12 pb-6">
+          <div class="mb-4 flex flex-wrap items-end justify-between gap-3">
+            <h2 class="m-0 text-2xl font-semibold tracking-wide">
+              Selected writing
+            </h2>
+            <LinkButton
+              href="/posts/"
+              class="text-sm underline decoration-dashed underline-offset-4 opacity-80 hover:text-accent hover:opacity-100"
+            >
+              All posts →
+            </LinkButton>
+          </div>
           <p class="mt-2 mb-4 max-w-2xl text-sm leading-relaxed opacity-80">
             Systems notes first — then craft essays on how I actually ship.
           </p>
@@ -150,26 +133,6 @@ const toGlassPosts = (entries: typeof sortedPosts, limit = entries.length) =>
           </ul>
           <div class="skin-liquid-only">
             <GlassPostList client:load posts={toGlassPosts(orderedFeatured)} />
-          </div>
-        </section>
-      )
-    }
-
-    {
-      recentPosts.length > 0 && (
-        <section id="recent-posts" class="pt-12 pb-6">
-          <h2 class="text-2xl font-semibold tracking-wide">Recent writing</h2>
-          <ul class="skin-paper-only">
-            {recentPosts.map(
-              (data, index) =>
-                index < SITE.postPerIndex && <Card variant="h3" {...data} />
-            )}
-          </ul>
-          <div class="skin-liquid-only">
-            <GlassPostList
-              client:load
-              posts={toGlassPosts(recentPosts, SITE.postPerIndex)}
-            />
           </div>
         </section>
       )
@@ -217,27 +180,7 @@ const toGlassPosts = (entries: typeof sortedPosts, limit = entries.length) =>
           LinkedIn
         </a>
       </div>
-      <div class="skin-paper-only mt-2">
-        <Socials />
-      </div>
     </section>
-
-    <div
-      class="my-8 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-center"
-    >
-      <LinkButton href="/posts/">
-        All Posts
-        <IconArrowRight class="inline-block rtl:-rotate-180" />
-      </LinkButton>
-      <span class="opacity-40" aria-hidden="true">·</span>
-      <LinkButton
-        href="/rss.xml"
-        class="opacity-80 hover:opacity-100"
-        title="RSS Feed"
-      >
-        RSS
-      </LinkButton>
-    </div>
   </main>
   <Footer />
 </Layout>

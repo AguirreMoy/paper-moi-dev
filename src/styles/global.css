@@ -104,6 +104,19 @@ html[data-skin="paper"] #menu-items > li > a {
   @apply m-0 bg-muted;
 }
 
+/* Paper: opacity utilities composite below WCAG AA, especially text-xs
+   and anything nested under another opacity. Use a solid mix instead. */
+html[data-skin="paper"] .opacity-70,
+html[data-skin="paper"] .paper-muted {
+  opacity: 1;
+  color: color-mix(in oklab, var(--foreground) 82%, var(--background));
+}
+
+html[data-skin="paper"] .opacity-75 {
+  opacity: 1;
+  color: color-mix(in oklab, var(--foreground) 86%, var(--background));
+}
+
 /* Skin-gated UI: Paper chrome vs Liquid Glass WebGL chrome */
 html:not([data-skin="liquid-glass"]) .skin-liquid-only {
   display: none !important;

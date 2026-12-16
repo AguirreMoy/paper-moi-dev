@@ -204,6 +204,7 @@ html[data-skin="liquid-glass"] .glass-primary-nav a {
   html[data-skin="liquid-glass"] .glass-primary-nav {
     order: 2;
     flex: 1 0 100%;
+    flex-wrap: wrap;
     justify-content: flex-start;
     gap: 0.2rem;
   }
@@ -367,9 +368,19 @@ html[data-skin="liquid-glass"] .active-nav {
   text-decoration-color: color-mix(in oklab, var(--accent) 80%, white);
 }
 
-/* Tags / chips */
-html[data-skin="liquid-glass"] a[href^="/tags/"] {
-  border-radius: 999px;
+/* Hero actions: one full-width Resume, then Work beside it */
+@media (max-width: 639px) {
+  html[data-skin="liquid-glass"] .glass-hero-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+  }
+
+  html[data-skin="liquid-glass"] .glass-hero-actions > .glass-resume-mobile,
+  html[data-skin="liquid-glass"] .glass-hero-actions > [data-glass-host] {
+    width: 100%;
+    justify-content: center;
+  }
 }
 
 /* Search UI (pagefind) sits nicer on glass */
@@ -432,6 +443,12 @@ html[data-skin="liquid-glass"] #pagefind-search .pagefind-ui__form::before {
   left: 1.1rem !important;
 }
 
+html[data-skin="liquid-glass"] #pagefind-search .pagefind-ui__result {
+  background: var(--glass-fill-strong);
+  border-color: var(--border);
+  box-shadow: var(--glass-shadow), var(--glass-inset);
+}
+
 html[data-skin="liquid-glass"] #pagefind-search .pagefind-ui__result-title a {
   color: color-mix(in oklab, var(--accent) 72%, var(--foreground));
 }
@@ -487,6 +504,8 @@ html[data-skin="liquid-glass"] .glass-header-chrome {
 }
 
 html[data-skin="liquid-glass"] .glass-more-menu {
+  background: color-mix(in oklab, var(--background) 96%, white) !important;
+  box-shadow: 0 16px 40px rgb(15 23 42 / 0.18);
   max-width: min(18rem, calc(100vw - 1.5rem));
   /* Beat kit `overflow: visible !important` so tall menus can scroll. */
   max-height: min(70vh, 24rem);
@@ -495,6 +514,16 @@ html[data-skin="liquid-glass"] .glass-more-menu {
   overscroll-behavior: contain;
   padding-top: 0.65rem !important;
   padding-bottom: 0.4rem !important;
+}
+
+/* The menu's glass canvas samples the hero behind it. Hide that layer so
+   labels stay readable. */
+html[data-skin="liquid-glass"] .glass-more-menu canvas {
+  display: none !important;
+}
+
+html[data-skin="liquid-glass"][data-theme="dark"] .glass-more-menu {
+  background: color-mix(in oklab, var(--background) 94%, white) !important;
 }
 
 /* Fallback when backdrop-filter is unavailable */

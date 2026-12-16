@@ -25,25 +25,54 @@ const { noMarginTop = false, class: className, ...attrs } = Astro.props;
   >
     <Socials />
     <div
-      class="my-2 flex flex-col items-center gap-1 text-center text-sm opacity-80 sm:items-start sm:text-start"
+      class="my-2 flex flex-col items-center gap-1 text-center text-sm sm:items-start sm:text-start"
     >
       <nav
         class="mb-1 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs sm:justify-start"
         aria-label="Footer"
       >
-        <a href="/work/" class="hover:text-accent">Work</a>
-        <a href="/about/" class="hover:text-accent">About</a>
-        <a href="/posts/" class="hover:text-accent">Posts</a>
-        <a href="/philosophies/" class="hover:text-accent">Philosophies</a>
-        <a href="/beyond-tech/" class="hover:text-accent">Beyond tech</a>
-        <a href="mailto:moises@moi.dev" class="hover:text-accent">Email</a>
+        <a
+          href="/work/"
+          class="underline decoration-dashed underline-offset-4 hover:text-accent"
+          >Work</a
+        >
+        <a
+          href="/about/"
+          class="underline decoration-dashed underline-offset-4 hover:text-accent"
+          >About</a
+        >
+        <a
+          href="/posts/"
+          class="underline decoration-dashed underline-offset-4 hover:text-accent"
+          >Posts</a
+        >
+        <a
+          href="/philosophies/"
+          class="underline decoration-dashed underline-offset-4 hover:text-accent"
+          >Philosophies</a
+        >
+        <a
+          href="/beyond-tech/"
+          class="underline decoration-dashed underline-offset-4 hover:text-accent"
+          >Beyond tech</a
+        >
+        <a
+          href="mailto:moises@moi.dev"
+          class="underline decoration-dashed underline-offset-4 hover:text-accent"
+          >Email</a
+        >
+        <a
+          href="/rss.xml"
+          class="underline decoration-dashed underline-offset-4 hover:text-accent"
+          >RSS</a
+        >
       </nav>
       <span>
         © {currentYear}
         {" "}
         {SITE.author}
       </span>
-      <span class="text-xs opacity-70">Built with Astro · moi.dev</span>
+      <span class="paper-muted text-xs">Built with Astro · moi.dev</span>
     </div>
   </div>
 </footer>

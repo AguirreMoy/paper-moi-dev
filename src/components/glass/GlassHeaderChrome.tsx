@@ -201,9 +201,7 @@ export default function GlassHeaderChrome({
       path.endsWith("/") && path !== "/" ? path.slice(0, -1) : path;
     const target =
       href.endsWith("/") && href !== "/" ? href.slice(0, -1) : href;
-    return (
-      normalized === target || normalized.startsWith(`${target}/`)
-    );
+    return normalized === target || normalized.startsWith(`${target}/`);
   };
 
   const menuNavItems = [...items, ...moreItems];

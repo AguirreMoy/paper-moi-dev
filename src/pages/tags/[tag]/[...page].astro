@@ -53,7 +53,7 @@ const glassPosts = page.data.map(entry => ({
       {page.data.map(data => <Card {...data} />)}
     </ul>
     <div class="skin-liquid-only">
-      <GlassPostList client:load posts={glassPosts} />
+      <GlassPostList client:idle posts={glassPosts} />
     </div>
   </Main>
 

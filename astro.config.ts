@@ -73,8 +73,8 @@ export default defineConfig({
         fallbacks: ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
         weights: [300, 400, 500, 600, 700],
         styles: ["normal", "italic"],
-        // Avoid FOUT: wait briefly for the face instead of swapping mid-paint.
-        display: "block",
+        // swap keeps text visible; generic fallbacks get metric overrides.
+        display: "swap",
       },
       {
         name: "Source Sans 3",

@@ -8,7 +8,7 @@ import LinkButton from "@/components/LinkButton.astro";
 import Card from "@/components/Card.astro";
 import SelectedWork from "@/components/SelectedWork.astro";
 import Elsewhere from "@/components/Elsewhere.astro";
-import GlassHeroActions from "@/components/glass/GlassHeroActions";
+import GlassHeroShell from "@/components/glass/GlassHeroShell";
 import GlassPostList from "@/components/glass/GlassPostList";
 import getSortedPosts from "@/utils/getSortedPosts";
 import { getPath } from "@/utils/getPath";
@@ -86,7 +86,7 @@ const toGlassPosts = (entries: typeof sortedPosts, limit = entries.length) =>
         </LinkButton>
       </p>
       <div class="skin-liquid-only">
-        <GlassHeroActions client:load />
+        <GlassHeroShell client:idle />
       </div>
     </section>
 
@@ -132,7 +132,7 @@ const toGlassPosts = (entries: typeof sortedPosts, limit = entries.length) =>
             ))}
           </ul>
           <div class="skin-liquid-only">
-            <GlassPostList client:load posts={toGlassPosts(orderedFeatured)} />
+            <GlassPostList client:idle posts={toGlassPosts(orderedFeatured)} />
           </div>
         </section>
       )

@@ -181,10 +181,21 @@ if (!existsSync(kitIndex)) {
 const islandDir = join(root, "src/components/glass");
 const requiredIslands = [
   "liquidGlass.tsx",
-  "GlassHeaderChrome.tsx",
+  "GlassHeaderLive.tsx",
   "GlassHeroActions.tsx",
+  "GlassPostListLive.tsx",
+];
+const deferredShells = [
+  "GlassHeaderChrome.tsx",
+  "GlassHeroShell.tsx",
   "GlassPostList.tsx",
 ];
+for (const file of deferredShells) {
+  const src = read(join(islandDir, file));
+  if (!src.includes("useDeferredComponent")) {
+    fail(`${file} must defer the WebGL glass engine with useDeferredComponent`);
+  }
+}
 for (const file of requiredIslands) {
   const full = join(islandDir, file);
   if (!existsSync(full)) {
@@ -217,14 +228,12 @@ const headerSrc = read(join(root, "src/components/Header.astro"));
 if (!headerSrc.includes("GlassHeaderChrome")) {
   fail("Header.astro must mount GlassHeaderChrome under liquid-glass");
 }
-const chromeSrc = read(join(islandDir, "GlassHeaderChrome.tsx"));
+const chromeSrc = read(join(islandDir, "GlassHeaderLive.tsx"));
 if (
   !chromeSrc.includes("GlassButtonGroup") ||
   !chromeSrc.includes("GlassMenu")
 ) {
-  fail(
-    "GlassHeaderChrome must use GlassButtonGroup + GlassMenu for site chrome"
-  );
+  fail("GlassHeaderLive must use GlassButtonGroup + GlassMenu for site chrome");
 }
 
 // Soft-nav glass cleanup (full reloads kill bounce and re-fetch fonts)
@@ -280,8 +289,10 @@ const layoutFonts = read(join(root, "src/layouts/Layout.astro"));
 if (!layoutFonts.includes("preload={[") || layoutFonts.includes("weight:")) {
   fail("Layout Font must preload latin faces without per-weight filters");
 }
-if (!read(join(root, "astro.config.ts")).includes('display: "block"')) {
-  fail('astro.config fonts must set display: "block" to avoid FOUT');
+if (read(join(root, "astro.config.ts")).includes('display: "block"')) {
+  fail(
+    'astro.config fonts must use display: "swap" so text stays visible while faces load'
+  );
 }
 
 if (errors.length) {

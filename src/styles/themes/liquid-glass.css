@@ -166,20 +166,12 @@ html[data-skin="liquid-glass"] .glass-primary-nav a {
 
 html[data-skin="liquid-glass"] #top-nav-wrap > a {
   position: static;
+  flex: 0 1 auto;
   min-width: 0;
-  max-width: min(42vw, 9.5rem);
   padding-block: 0;
   font-size: clamp(0.95rem, 3.6vw, 1.25rem);
   line-height: 1.2;
-  overflow: hidden;
-  text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-@media (min-width: 480px) {
-  html[data-skin="liquid-glass"] #top-nav-wrap > a {
-    max-width: none;
-  }
 }
 
 @media (min-width: 640px) {

@@ -104,6 +104,49 @@ html[data-skin="paper"] #menu-items > li > a {
   @apply m-0 bg-muted;
 }
 
+/* Crossfade CSS chrome into WebGL once the engine is ready. */
+.glass-stage {
+  display: grid;
+}
+
+.glass-stage > * {
+  grid-area: 1 / 1;
+}
+
+.glass-arrive {
+  animation: glass-arrive 420ms ease both;
+}
+
+.glass-leave {
+  animation: glass-leave 420ms ease both;
+  pointer-events: none;
+}
+
+@keyframes glass-arrive {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes glass-leave {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-arrive,
+  .glass-leave {
+    animation: none;
+  }
+}
+
 /* Paper: opacity utilities composite below WCAG AA, especially text-xs
    and anything nested under another opacity. Use a solid mix instead. */
 html[data-skin="paper"] .opacity-70,

@@ -1,66 +1,180 @@
-import { useEffect, useRef, useState, type ComponentType } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type ComponentType,
+  type ReactNode,
+  type RefObject,
+} from "react";
+
+type When = "settled" | "visible";
 
 /**
- * Load a Liquid Glass island after the first interaction or scroll.
- * The WebGL engine is several seconds of main-thread work under a
- * throttled CPU, so it must not run during first paint. CSS already
- * draws the fallback. Paper never loads the engine.
+ * First-screen glass waits until the page has loaded and the user is not
+ * mid-scroll. Everything else waits until that moment and until it is near
+ * the viewport. The WebGL engine stays off the first paint either way.
  */
-export function useDeferredComponent<P>(
-  load: () => Promise<{ default: ComponentType<P> }>
-): ComponentType<P> | null {
+let pageSettled = false;
+let settleArmed = false;
+const settledListeners = new Set<() => void>();
+
+function notifySettled() {
+  pageSettled = true;
+  for (const listener of settledListeners) listener();
+  settledListeners.clear();
+}
+
+function whenPageSettled(listener: () => void) {
+  if (pageSettled) listener();
+  else settledListeners.add(listener);
+}
+
+function armSettle() {
+  if (pageSettled || settleArmed) return;
+  if (document.documentElement.dataset.skin !== "liquid-glass") return;
+  settleArmed = true;
+
+  let scrolling = false;
+  let scrollTimer = 0;
+  const onScroll = () => {
+    scrolling = true;
+    window.clearTimeout(scrollTimer);
+    scrollTimer = window.setTimeout(() => {
+      scrolling = false;
+    }, 220);
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  const kick = () => {
+    if (pageSettled) return;
+    if (document.documentElement.dataset.skin !== "liquid-glass") {
+      settleArmed = false;
+      return;
+    }
+    if (scrolling) {
+      window.setTimeout(kick, 240);
+      return;
+    }
+    window.removeEventListener("scroll", onScroll);
+    notifySettled();
+  };
+
+  const afterLoad = () => {
+    // Long enough that the first-load trace can go quiet before the engine
+    // starts. A shorter wait still lands inside that window and blocks input.
+    window.setTimeout(() => {
+      if ("requestIdleCallback" in window) {
+        window.requestIdleCallback(kick, { timeout: 1500 });
+      } else {
+        kick();
+      }
+    }, 4500);
+  };
+
+  if (document.readyState === "complete") afterLoad();
+  else window.addEventListener("load", afterLoad, { once: true });
+}
+
+function useDeferredComponent<P>(
+  load: () => Promise<{ default: ComponentType<P> }>,
+  when: When
+): { Comp: ComponentType<P> | null; ref: RefObject<HTMLDivElement | null> } {
   const [Comp, setComp] = useState<ComponentType<P> | null>(null);
   const loadRef = useRef(load);
   loadRef.current = load;
+  const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let cancel = false;
     let started = false;
+    let observer: IntersectionObserver | undefined;
 
-    const start = (event?: Event) => {
-      if (started) return;
+    const begin = () => {
+      if (started || cancel) return;
       if (document.documentElement.dataset.skin !== "liquid-glass") return;
-      const target = event?.target;
-      // Let the static More menu open. Replacing it on that same click
-      // swallows the disclosure.
-      if (
-        target instanceof Element &&
-        target.closest("[data-glass-defer-keep]")
-      ) {
-        return;
-      }
       started = true;
-      stop();
+      observer?.disconnect();
       void loadRef.current().then(mod => {
         if (!cancel) setComp(() => mod.default);
       });
     };
 
-    const events = ["pointerdown", "keydown", "scroll", "touchstart"] as const;
-    for (const type of events) {
-      window.addEventListener(type, start, {
-        once: true,
-        passive: true,
-        capture: true,
-      });
-    }
+    const watchVisible = () => {
+      const el = ref.current;
+      if (!el || typeof IntersectionObserver === "undefined") {
+        begin();
+        return;
+      }
+      observer = new IntersectionObserver(
+        entries => {
+          if (entries.some(entry => entry.isIntersecting)) begin();
+        },
+        { rootMargin: "280px 0px" }
+      );
+      observer.observe(el);
+    };
 
-    const observer = new MutationObserver(() => start());
-    observer.observe(document.documentElement, {
+    let armed = false;
+    const arm = () => {
+      if (armed) return;
+      if (document.documentElement.dataset.skin !== "liquid-glass") return;
+      armed = true;
+      armSettle();
+      if (when === "settled") whenPageSettled(begin);
+      else whenPageSettled(watchVisible);
+    };
+
+    const skinObserver = new MutationObserver(arm);
+    skinObserver.observe(document.documentElement, {
       attributes: true,
       attributeFilter: ["data-skin"],
     });
-
-    function stop() {
-      for (const type of events) window.removeEventListener(type, start, true);
-      observer.disconnect();
-    }
+    arm();
 
     return () => {
       cancel = true;
-      stop();
+      settledListeners.delete(begin);
+      settledListeners.delete(watchVisible);
+      observer?.disconnect();
+      skinObserver.disconnect();
     };
-  }, []);
+  }, [when]);
 
-  return Comp;
+  return { Comp, ref };
+}
+
+export function DeferredGlass<P extends object>({
+  load,
+  when,
+  props,
+  fallback,
+}: {
+  load: () => Promise<{ default: ComponentType<P> }>;
+  when: When;
+  props: P;
+  fallback: ReactNode;
+}) {
+  const { Comp, ref } = useDeferredComponent(load, when);
+  const [hideFallback, setHideFallback] = useState(false);
+
+  useEffect(() => {
+    if (!Comp) return;
+    const timer = window.setTimeout(() => setHideFallback(true), 460);
+    return () => window.clearTimeout(timer);
+  }, [Comp]);
+
+  const Live = Comp;
+
+  return (
+    <div ref={ref} className="glass-stage">
+      {!hideFallback ? (
+        <div className={Live ? "glass-leave" : undefined}>{fallback}</div>
+      ) : null}
+      {Live ? (
+        <div className="glass-arrive">
+          <Live {...props} />
+        </div>
+      ) : null}
+    </div>
+  );
 }

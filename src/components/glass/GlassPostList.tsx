@@ -1,4 +1,4 @@
-import { useDeferredComponent } from "@/components/glass/deferGlass";
+import { DeferredGlass } from "@/components/glass/deferGlass";
 
 export type GlassPostItem = {
   href: string;
@@ -35,9 +35,12 @@ function PostListFallback({ posts }: Props) {
 }
 
 export default function GlassPostList(props: Props) {
-  const Live = useDeferredComponent<Props>(
-    () => import("@/components/glass/GlassPostListLive")
+  return (
+    <DeferredGlass
+      when="visible"
+      load={() => import("@/components/glass/GlassPostListLive")}
+      props={props}
+      fallback={<PostListFallback {...props} />}
+    />
   );
-  if (Live) return <Live {...props} />;
-  return <PostListFallback {...props} />;
 }

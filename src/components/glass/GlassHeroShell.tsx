@@ -1,4 +1,4 @@
-import { useDeferredComponent } from "@/components/glass/deferGlass";
+import { DeferredGlass } from "@/components/glass/deferGlass";
 
 type Props = {
   resumeHref?: string;
@@ -25,9 +25,12 @@ function HeroFallback({ resumeHref = "/resume/", workHref = "/work/" }: Props) {
 }
 
 export default function GlassHeroShell(props: Props) {
-  const Live = useDeferredComponent<Props>(
-    () => import("@/components/glass/GlassHeroActions")
+  return (
+    <DeferredGlass
+      when="settled"
+      load={() => import("@/components/glass/GlassHeroActions")}
+      props={props}
+      fallback={<HeroFallback {...props} />}
+    />
   );
-  if (Live) return <Live {...props} />;
-  return <HeroFallback {...props} />;
 }

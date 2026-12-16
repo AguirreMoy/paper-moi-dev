@@ -192,8 +192,8 @@ const deferredShells = [
 ];
 for (const file of deferredShells) {
   const src = read(join(islandDir, file));
-  if (!src.includes("useDeferredComponent")) {
-    fail(`${file} must defer the WebGL glass engine with useDeferredComponent`);
+  if (!src.includes("DeferredGlass")) {
+    fail(`${file} must defer the WebGL glass engine with DeferredGlass`);
   }
 }
 for (const file of requiredIslands) {

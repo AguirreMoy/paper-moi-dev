@@ -1,4 +1,4 @@
-import { useDeferredComponent } from "@/components/glass/deferGlass";
+import { DeferredGlass } from "@/components/glass/deferGlass";
 
 type NavItem = {
   href: string;
@@ -112,9 +112,12 @@ function GlassHeaderFallback({
 }
 
 export default function GlassHeaderChrome(props: Props) {
-  const Live = useDeferredComponent<Props>(
-    () => import("@/components/glass/GlassHeaderLive")
+  return (
+    <DeferredGlass
+      when="settled"
+      load={() => import("@/components/glass/GlassHeaderLive")}
+      props={props}
+      fallback={<GlassHeaderFallback {...props} />}
+    />
   );
-  if (Live) return <Live {...props} />;
-  return <GlassHeaderFallback {...props} />;
 }

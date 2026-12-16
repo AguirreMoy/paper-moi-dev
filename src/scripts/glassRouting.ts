@@ -119,9 +119,11 @@ function installPreHydrationResumeClick(): void {
         return;
 
       const target = event.target as Element | null;
-      const btn = target?.closest?.(
-        "[data-resume-action]"
-      ) as HTMLButtonElement | null;
+      const wrap = target?.closest?.(
+        ".glass-resume-wrap"
+      ) as HTMLElement | null;
+      const btn = (wrap?.querySelector?.("[data-resume-action]") ??
+        target?.closest?.("[data-resume-action]")) as HTMLButtonElement | null;
       if (!btn || btn.dataset.resumeHydrated === "true") return;
 
       event.preventDefault();

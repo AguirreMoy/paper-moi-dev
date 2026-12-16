@@ -229,76 +229,85 @@ export default function GlassHeaderChrome({
         ))}
       </nav>
 
-      <GlassMenu>
-        <GlassButtonGroup aria-label="Site" size="sm" material="clear">
-          <GlassButtonGroupItem asChild className="px-0">
-            <a href={searchHref} aria-label="Search" title="Search">
-              <SearchIcon />
-            </a>
-          </GlassButtonGroupItem>
-          <GlassButtonGroupSeparator />
-          <GlassButtonGroupItem
-            className="px-0"
-            aria-label={modeLabel}
-            title={modeLabel}
-            onClick={toggleColor}
-          >
-            {modeIcon}
-          </GlassButtonGroupItem>
-          <GlassButtonGroupSeparator />
-          <GlassMenuTrigger asChild>
-            <GlassButtonGroupItem aria-label="More" className="px-0">
-              <EllipsisIcon />
+      <div className="glass-header-controls shrink-0">
+        <GlassMenu>
+          <GlassButtonGroup aria-label="Site" size="sm" material="clear">
+            <GlassButtonGroupItem asChild className="px-0">
+              <a href={searchHref} aria-label="Search" title="Search">
+                <SearchIcon />
+              </a>
             </GlassButtonGroupItem>
-          </GlassMenuTrigger>
-        </GlassButtonGroup>
-
-        <GlassMenuContent
-          align="end"
-          side="bottom"
-          sideOffset={14}
-          collisionPadding={24}
-          className="glass-more-menu z-[80] !p-2"
-        >
-          {menuNavItems.map(item => (
-            <GlassMenuItem
-              key={item.href}
-              onSelect={() => {
-                go(item.href);
-              }}
+            <GlassButtonGroupSeparator />
+            <GlassButtonGroupItem
+              className="glass-toolbar-focus px-0"
+              aria-label={modeLabel}
+              title={modeLabel}
+              tabIndex={0}
+              onClick={toggleColor}
             >
-              {item.label}
-            </GlassMenuItem>
-          ))}
-          {archivesHref ? (
-            <GlassMenuItem
-              onSelect={() => {
-                go(archivesHref);
-              }}
-            >
-              Archives
-            </GlassMenuItem>
-          ) : null}
+              {modeIcon}
+            </GlassButtonGroupItem>
+            <GlassButtonGroupSeparator />
+            <GlassMenuTrigger asChild>
+              <GlassButtonGroupItem
+                aria-label="More"
+                className="glass-toolbar-focus px-0"
+                tabIndex={0}
+              >
+                <EllipsisIcon />
+              </GlassButtonGroupItem>
+            </GlassMenuTrigger>
+          </GlassButtonGroup>
 
-          {(menuNavItems.length > 0 || archivesHref) && <GlassMenuSeparator />}
+          <GlassMenuContent
+            align="end"
+            side="bottom"
+            sideOffset={14}
+            collisionPadding={24}
+            className="glass-more-menu z-[80] !p-2"
+          >
+            {menuNavItems.map(item => (
+              <GlassMenuItem
+                key={item.href}
+                onSelect={() => {
+                  go(item.href);
+                }}
+              >
+                {item.label}
+              </GlassMenuItem>
+            ))}
+            {archivesHref ? (
+              <GlassMenuItem
+                onSelect={() => {
+                  go(archivesHref);
+                }}
+              >
+                Archives
+              </GlassMenuItem>
+            ) : null}
 
-          <GlassMenuGroup>
-            <GlassMenuLabel>Theme</GlassMenuLabel>
-            <GlassMenuRadioGroup
-              value={skin}
-              onValueChange={value => {
-                if (isSkinId(value)) applySkin(value);
-              }}
-            >
-              {SKINS.map(s => (
-                <GlassMenuRadioItem key={s.id} value={s.id}>
-                  {s.label}
-                </GlassMenuRadioItem>
-              ))}
-            </GlassMenuRadioGroup>
-          </GlassMenuGroup>
-        </GlassMenuContent>
-      </GlassMenu>
+            {(menuNavItems.length > 0 || archivesHref) && (
+              <GlassMenuSeparator />
+            )}
+
+            <GlassMenuGroup>
+              <GlassMenuLabel>Theme</GlassMenuLabel>
+              <GlassMenuRadioGroup
+                value={skin}
+                onValueChange={value => {
+                  if (isSkinId(value)) applySkin(value);
+                }}
+              >
+                {SKINS.map(s => (
+                  <GlassMenuRadioItem key={s.id} value={s.id}>
+                    {s.label}
+                  </GlassMenuRadioItem>
+                ))}
+              </GlassMenuRadioGroup>
+            </GlassMenuGroup>
+          </GlassMenuContent>
+        </GlassMenu>
+      </div>
     </div>
   );
 }

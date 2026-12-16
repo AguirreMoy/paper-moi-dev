@@ -13,7 +13,9 @@ tags:
 description: "A Hands-On Guide to Monitoring Kubernetes with Azure AKS using Kube-State-Metrics and Prometheus."
 ---
 
-# Kubernetes Workshop: Azure AKS, Kube-State-Metrics, and Prometheus (with Example Workload)
+## Overview
+
+A hands-on path through Azure AKS, kube-state-metrics, and Prometheus — from cluster setup to useful PromQL joins.
 
 ## Table of Contents
 

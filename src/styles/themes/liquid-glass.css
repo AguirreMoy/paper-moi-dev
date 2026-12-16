@@ -174,36 +174,44 @@ html[data-skin="liquid-glass"] .glass-primary-nav a {
   align-items: center;
 }
 
-/* Narrow phones: keep primary destinations out of the grow-menu */
+/* Narrow phones: brand + controls on row 1; primary links on a clean row 2.
+   display:contents lifts chrome children into #top-nav-wrap's flex context. */
 @media (max-width: 479px) {
   html[data-skin="liquid-glass"] #top-nav-wrap {
     flex-wrap: wrap;
-    row-gap: 0.15rem;
+    align-items: center;
+    row-gap: 0.35rem;
   }
 
+  html[data-skin="liquid-glass"] #top-nav-wrap > a {
+    order: 1;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  html[data-skin="liquid-glass"] #nav-menu,
+  html[data-skin="liquid-glass"] .skin-liquid-only,
   html[data-skin="liquid-glass"] .glass-header-chrome {
-    width: 100%;
-    flex: 1 0 100%;
-    justify-content: space-between;
+    display: contents;
+  }
+
+  html[data-skin="liquid-glass"] .glass-header-controls {
+    order: 1;
+    flex: 0 0 auto;
+    margin-inline-start: auto;
   }
 
   html[data-skin="liquid-glass"] .glass-primary-nav {
     order: 2;
-    flex: 1 1 auto;
+    flex: 1 0 100%;
     justify-content: flex-start;
-    gap: 0.15rem;
+    gap: 0.2rem;
   }
 
   html[data-skin="liquid-glass"] .glass-primary-nav a {
     min-height: 2rem;
-    padding-inline: 0.45rem;
+    padding-inline: 0.55rem;
     font-size: 0.8125rem;
-  }
-
-  html[data-skin="liquid-glass"]
-    .glass-header-chrome
-    > :not(.glass-primary-nav) {
-    margin-inline-start: auto;
   }
 }
 
@@ -365,22 +373,84 @@ html[data-skin="liquid-glass"] a[href^="/tags/"] {
 }
 
 /* Search UI (pagefind) sits nicer on glass */
-html[data-skin="liquid-glass"] #search .pagefind-ui__search-input {
+html[data-skin="liquid-glass"] #pagefind-search {
+  --pagefind-ui-border-radius: 999px;
+}
+
+html[data-skin="liquid-glass"] #pagefind-search .pagefind-ui__form {
+  overflow: visible;
+}
+
+html[data-skin="liquid-glass"] #pagefind-search .pagefind-ui__search-input {
   background: var(--glass-fill-strong) !important;
   border: 1px solid var(--border) !important;
   border-radius: 999px !important;
   color: var(--foreground) !important;
+  height: 3.25rem !important;
+  padding-inline: 3rem 3.25rem !important;
+  font-size: 1rem !important;
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
 }
 
-html[data-skin="liquid-glass"] #search .pagefind-ui__search-input::placeholder {
+html[data-skin="liquid-glass"]
+  #pagefind-search
+  .pagefind-ui__search-input::placeholder {
   color: color-mix(in oklab, var(--foreground) 55%, transparent);
   opacity: 1;
 }
 
-html[data-skin="liquid-glass"] #search .pagefind-ui__result-title a {
+/* Pin clear + magnifier to the input row (not 50% of form+results) */
+html[data-skin="liquid-glass"] #pagefind-search .pagefind-ui__search-clear {
+  top: 0.5rem !important;
+  right: 0.4rem !important;
+  height: 2.25rem !important;
+  width: 2.25rem !important;
+  padding: 0 !important;
+  border-radius: 999px !important;
+  background: color-mix(in oklab, var(--foreground) 8%, transparent) !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+  display: grid !important;
+  place-items: center;
+  color: var(--foreground) !important;
+  z-index: 2;
+}
+
+html[data-skin="liquid-glass"]
+  #pagefind-search
+  .pagefind-ui__search-clear::before {
+  content: "×";
+  font-size: 1.25rem;
+  line-height: 1;
+  font-weight: 500;
+  opacity: 0.75;
+}
+
+html[data-skin="liquid-glass"] #pagefind-search .pagefind-ui__form::before {
+  top: 1.05rem !important;
+  left: 1.1rem !important;
+}
+
+html[data-skin="liquid-glass"] #pagefind-search .pagefind-ui__result-title a {
   color: color-mix(in oklab, var(--accent) 72%, var(--foreground));
+}
+
+/* Hero glass CTAs — match site dashed accent focus (kit defaults to blue ring) */
+html[data-skin="liquid-glass"] .glass-resume-link:focus-visible,
+html[data-skin="liquid-glass"] .glass-hero-link:focus-visible,
+html[data-skin="liquid-glass"] .glass-toolbar-focus:focus-visible {
+  outline: 2px dashed var(--accent) !important;
+  outline-offset: 3px;
+}
+
+html[data-skin="liquid-glass"] .glass-resume-wrap {
+  isolation: isolate;
+}
+
+html[data-skin="liquid-glass"] .portrait-photo {
+  border: 2px solid color-mix(in oklab, var(--border) 70%, white);
+  box-shadow: var(--glass-shadow);
 }
 
 /* Post card meta — keep small text readable on frosted glass */

@@ -59,7 +59,8 @@ const RESUME_SWEEP = ["#ff2d55", "#ff6b8a", "#ff9aa2", "#ffc4ce"] as const;
 
 /**
  * Hero CTAs — Resume keeps the kit Action Button + Sweep so soft-nav glass
- * stays intact; Work / Email stay plain glass links.
+ * stays intact; a real <a> sits underneath for middle-click / no-JS / crawlers.
+ * Work / Email stay plain glass links.
  */
 export default function GlassHeroActions({
   resumeHref = "/resume/",
@@ -68,13 +69,13 @@ export default function GlassHeroActions({
 }: Props) {
   const wrap = useRef<HTMLDivElement>(null);
 
-  // Warm shaders + target route immediately and replay any click that landed
-  // before hydration completed (while the button was still pre-droplet).
   useEffect(() => {
-    const host =
-      wrap.current?.querySelector<HTMLButtonElement>("[data-glass-host]");
+    const host = wrap.current?.querySelector<HTMLButtonElement>(
+      "[data-resume-action]"
+    );
     if (!host) return;
     host.dataset.resumeHydrated = "true";
+    host.setAttribute("aria-label", "Resume");
     void ensureRouteWarm(resumeHref);
     void ensureRouteWarm(workHref);
     const stopWarm = warmSweep(host, "top");
@@ -95,27 +96,66 @@ export default function GlassHeroActions({
 
   return (
     <div ref={wrap} className="mt-5 flex flex-wrap items-center gap-3">
-      <GlassActionButton
-        data-resume-action=""
+      <div className="glass-resume-wrap relative inline-flex">
+        {/* Real link for progressive enhancement / middle-click / crawlers */}
+        <a
+          href={resumeHref}
+          className="glass-resume-link focus-outline absolute inset-0 z-[1] rounded-full"
+          aria-label="Resume"
+          data-resume-link=""
+          onClick={event => {
+            const host = wrap.current?.querySelector<HTMLButtonElement>(
+              "[data-resume-action]"
+            );
+            // Modified clicks / no-JS path: let the browser navigate.
+            if (
+              !host ||
+              host.dataset.resumeHydrated !== "true" ||
+              event.metaKey ||
+              event.ctrlKey ||
+              event.shiftKey ||
+              event.altKey ||
+              event.button !== 0
+            ) {
+              return;
+            }
+            event.preventDefault();
+            host.click();
+          }}
+        />
+        <GlassActionButton
+          data-resume-action=""
+          size="md"
+          material="tinted"
+          className="glass-resume-action bg-accent text-background"
+          pendingLabel="Opening"
+          successLabel="Resume"
+          tabIndex={-1}
+          aria-hidden="true"
+          onAction={() => ensureRouteWarm(resumeHref)}
+          sweep={{
+            from: "top",
+            colors: RESUME_SWEEP,
+            change: () => softSwapInsideSweep(resumeHref),
+          }}
+        >
+          Resume
+        </GlassActionButton>
+      </div>
+      <GlassButton
+        material="clear"
         size="md"
-        material="tinted"
-        className="glass-resume-action bg-accent text-background"
-        pendingLabel="Opening"
-        successLabel="Resume"
-        onAction={() => ensureRouteWarm(resumeHref)}
-        sweep={{
-          // Full-page color wave (Sweep docs): gathers at the top, then crosses.
-          from: "top",
-          colors: RESUME_SWEEP,
-          change: () => softSwapInsideSweep(resumeHref),
-        }}
+        asChild
+        className="glass-hero-link focus-outline"
       >
-        Resume
-      </GlassActionButton>
-      <GlassButton material="clear" size="md" asChild>
         <a href={workHref}>Work</a>
       </GlassButton>
-      <GlassButton material="clear" size="md" asChild>
+      <GlassButton
+        material="clear"
+        size="md"
+        asChild
+        className="glass-hero-link focus-outline"
+      >
         <a href={emailHref}>Email me</a>
       </GlassButton>
     </div>

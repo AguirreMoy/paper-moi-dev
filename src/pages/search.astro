@@ -68,8 +68,14 @@ const backUrl = SITE.showBackButton ? `${Astro.url.pathname}` : "/";
       }
 
       // Reset search param if search input is cleared
-      const searchInput = document.querySelector(".pagefind-ui__search-input");
+      const searchInput = document.querySelector(
+        ".pagefind-ui__search-input"
+      ) as HTMLInputElement | null;
       const clearButton = document.querySelector(".pagefind-ui__search-clear");
+      if (searchInput) {
+        searchInput.setAttribute("aria-label", "Search posts");
+        searchInput.setAttribute("id", "site-search-input");
+      }
       searchInput?.addEventListener("input", resetSearchParam);
       clearButton?.addEventListener("click", resetSearchParam);
 
@@ -112,10 +118,35 @@ const backUrl = SITE.showBackButton ? `${Astro.url.pathname}` : "/";
     input {
       font-weight: 400;
       border: 1px solid var(--border);
+      color: var(--foreground);
+    }
+
+    input::placeholder {
+      color: color-mix(in oklab, var(--foreground) 55%, transparent);
+      opacity: 1;
     }
 
     input:focus-visible {
       outline: 1px solid var(--accent);
+    }
+
+    /* Pin clear to the input row — never 50% of form+results drawer */
+    .pagefind-ui__search-clear {
+      top: 0.4rem;
+      right: 0.35rem;
+      height: calc(64px * var(--pagefind-ui-scale) - 0.8rem);
+      max-height: 2.75rem;
+      padding-inline: 0.75rem;
+      border-radius: calc(var(--pagefind-ui-border-radius) - 2px);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: color-mix(
+        in oklab,
+        var(--pagefind-ui-background) 88%,
+        transparent
+      );
+      z-index: 2;
     }
 
     .pagefind-ui__result-title a {

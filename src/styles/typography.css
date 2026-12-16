@@ -60,6 +60,11 @@
       @apply mx-auto border border-border;
     }
 
+    /* Portrait/header avatars stay left-aligned; mx-auto above is for post embeds */
+    img.portrait-photo {
+      @apply mx-0 border-0;
+    }
+
     figcaption {
       @apply opacity-75;
     }

@@ -15,6 +15,10 @@ import { SITE } from "./src/config";
 // https://astro.build/config
 export default defineConfig({
   site: SITE.website,
+  redirects: {
+    // Removed duplicate of /posts/the-ai-narrative
+    "/posts/the-silent-ai-user": "/posts/the-ai-narrative",
+  },
   integrations: [
     react(),
     sitemap({
@@ -66,11 +70,20 @@ export default defineConfig({
         name: "Google Sans Code",
         cssVariable: "--font-google-sans-code",
         provider: fontProviders.google(),
-        fallbacks: ["monospace"],
+        fallbacks: ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
         weights: [300, 400, 500, 600, 700],
         styles: ["normal", "italic"],
         // Avoid FOUT: wait briefly for the face instead of swapping mid-paint.
         display: "block",
+      },
+      {
+        name: "Source Sans 3",
+        cssVariable: "--font-source-sans",
+        provider: fontProviders.google(),
+        fallbacks: ["Segoe UI", "Helvetica Neue", "Arial", "sans-serif"],
+        weights: [400, 500, 600, 700],
+        styles: ["normal", "italic"],
+        display: "swap",
       },
     ],
   },

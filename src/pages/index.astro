@@ -10,7 +10,6 @@ import GlassHeroActions from "@/components/glass/GlassHeroActions";
 import GlassPostList from "@/components/glass/GlassPostList";
 import getSortedPosts from "@/utils/getSortedPosts";
 import { getPath } from "@/utils/getPath";
-import IconRss from "@/assets/icons/IconRss.svg";
 import IconArrowRight from "@/assets/icons/IconArrowRight.svg";
 import { SITE } from "@/config";
 import { SOCIALS } from "@/constants";
@@ -35,53 +34,37 @@ const toGlassPosts = (entries: typeof sortedPosts, limit = entries.length) =>
   <Header />
   <main id="main-content" data-layout="index" class="app-layout">
     <section id="hero" class:list={["pt-8 pb-6", "border-b border-border"]}>
-      <h1 class="my-4 inline-block text-4xl font-bold sm:my-8 sm:text-5xl">
-        Hello, I'm Moises
+      <h1 class="my-4 text-4xl font-bold sm:my-6 sm:text-5xl">
+        Moises Aguirre
       </h1>
-      <a
-        target="_blank"
-        href="/rss.xml"
-        class="inline-block"
-        aria-label="rss feed"
-        title="RSS Feed"
-      >
-        <IconRss
-          width={20}
-          height={20}
-          class="scale-125 stroke-accent stroke-3 rtl:-rotate-90"
-        />
-        <span class="sr-only">RSS Feed</span>
-      </a>
-
-      <p>
-        I'm a Software Engineer at Google based in Seattle, WA, where I build
-        distributed control plane APIs in Go for Google Cloud's managed Lustre
-        file system, which powers high-throughput AI/ML workloads.
+      <p class="text-lg leading-relaxed sm:text-xl">
+        Software engineer at Google. I build distributed control plane APIs in
+        Go for Cloud Lustre.
       </p>
-      <p class="mt-2">
-        Before Google, I led ARM64 migrations for Microsoft Defender for
-        Endpoint at Microsoft, built cloud security automation at Capital One,
-        and developed analysis tools for AEGIS and LCS combat systems at the
-        Naval Surface Warfare Center. I enjoy work in distributed systems, cloud
-        infrastructure, and performance tuning.
+      <p class="mt-3 max-w-2xl leading-relaxed opacity-90">
+        Writing about systems, AI workflows, and the craft of shipping.
       </p>
-      <p class="skin-paper-only mt-2">
-        Check out my
+      <p class="skin-paper-only mt-4">
         <LinkButton
           class="underline decoration-dashed underline-offset-4 hover:text-accent"
           href="/resume/"
         >
           Resume
-        </LinkButton> or read my blog posts below.
+        </LinkButton>
+        <span class="mx-2 opacity-50">·</span>
+        <LinkButton
+          class="underline decoration-dashed underline-offset-4 hover:text-accent"
+          href="/posts/"
+        >
+          Posts
+        </LinkButton>
       </p>
       <div class="skin-liquid-only">
         <GlassHeroActions client:load />
       </div>
       {
-        // only display if at least one social link is enabled
         SOCIALS.length > 0 && (
-          <div class="mt-4 flex max-sm:flex-col sm:items-center">
-            <div class="me-2 mb-1 whitespace-nowrap sm:mb-0">Social Links:</div>
+          <div class="mt-5 flex items-center gap-3">
             <Socials />
           </div>
         )
@@ -130,10 +113,20 @@ const toGlassPosts = (entries: typeof sortedPosts, limit = entries.length) =>
       )
     }
 
-    <div class="skin-paper-only my-8 text-center">
+    <div
+      class="my-8 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-center"
+    >
       <LinkButton href="/posts/">
         All Posts
         <IconArrowRight class="inline-block rtl:-rotate-180" />
+      </LinkButton>
+      <span class="opacity-40" aria-hidden="true">·</span>
+      <LinkButton
+        href="/rss.xml"
+        class="opacity-80 hover:opacity-100"
+        title="RSS Feed"
+      >
+        RSS
       </LinkButton>
     </div>
   </main>

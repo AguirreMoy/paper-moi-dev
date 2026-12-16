@@ -3,7 +3,7 @@ author: Moises Aguirre
 pubDatetime: 2026-02-11T10:00:00Z
 title: "Building My First Gemini CLI Skill: A Journey into AI Automation"
 postSlug: building-my-first-gemini-skill
-featured: true
+featured: false
 draft: false
 tags:
   - Gemini

@@ -142,6 +142,7 @@ html[data-skin="liquid-glass"] #top-nav-wrap {
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
+  overflow: visible;
   background: var(--glass-fill) !important;
   border-color: var(--border) !important;
   border-radius: var(--glass-radius);
@@ -150,17 +151,26 @@ html[data-skin="liquid-glass"] #top-nav-wrap {
     saturate(var(--glass-saturate));
   backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
   margin-top: 0.75rem;
-  padding-inline: 1rem;
+  padding-inline: 0.75rem 1rem;
+}
+
+html[data-skin="liquid-glass"] .glass-header-chrome {
+  min-height: 2.75rem;
+}
+
+html[data-skin="liquid-glass"] .glass-primary-nav a {
+  min-height: 2.5rem;
+  display: inline-flex;
+  align-items: center;
 }
 
 html[data-skin="liquid-glass"] #top-nav-wrap > a {
   position: static;
+  flex: 0 1 auto;
   min-width: 0;
   padding-block: 0;
-  font-size: clamp(1rem, 4.5vw, 1.25rem);
+  font-size: clamp(0.95rem, 3.6vw, 1.25rem);
   line-height: 1.2;
-  overflow: hidden;
-  text-overflow: ellipsis;
   white-space: nowrap;
 }
 
@@ -210,7 +220,7 @@ html[data-skin="liquid-glass"] #recent-posts {
 
 html[data-skin="liquid-glass"] #hero {
   margin-top: 1rem;
-  padding: 1.5rem 1.25rem 1.25rem;
+  padding: 1.25rem 1.25rem 1.15rem;
   border-radius: var(--glass-radius);
   background: var(--glass-fill);
   border: 1px solid var(--border);
@@ -218,6 +228,17 @@ html[data-skin="liquid-glass"] #hero {
   -webkit-backdrop-filter: blur(var(--glass-blur))
     saturate(var(--glass-saturate));
   backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+}
+
+html[data-skin="liquid-glass"] #hero h1 {
+  margin-block: 0.35rem 0.75rem;
+}
+
+/* Keep More-menu surfaces above the header chrome on mobile */
+html[data-skin="liquid-glass"] [data-slot="popup-content"],
+html[data-skin="liquid-glass"] [data-glass-popup],
+html[data-skin="liquid-glass"] [role="menu"] {
+  z-index: 60;
 }
 
 html[data-skin="liquid-glass"] #featured,

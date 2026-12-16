@@ -3,7 +3,7 @@ author: Moises Aguirre
 pubDatetime: 2026-02-17T15:00:00Z
 title: "The Ego in the Machine: How I Learned to Stop Competing and Start Leveraging AI"
 postSlug: the-ego-problem
-featured: true
+featured: false
 draft: false
 tags:
   - AI

@@ -57,8 +57,8 @@ async function softSwapInsideSweep(href: string): Promise<void> {
 const RESUME_SWEEP = ["#ff2d55", "#ff6b8a", "#ff9aa2", "#ffc4ce"] as const;
 
 /**
- * Hero CTAs — Resume is the kit Action Button with Sweep (page color wave).
- * All Posts stays a plain glass link (one gooey Action Button per screen).
+ * Hero CTAs — Resume keeps the kit Action Button + Sweep so soft-nav glass
+ * stays intact; All Posts stays a plain glass link.
  */
 export default function GlassHeroActions({
   resumeHref = "/resume/",
@@ -91,12 +91,12 @@ export default function GlassHeroActions({
   }, [resumeHref]);
 
   return (
-    <div ref={wrap} className="mt-6 flex flex-wrap items-center gap-3">
+    <div ref={wrap} className="mt-5 flex flex-wrap items-center gap-3">
       <GlassActionButton
         data-resume-action=""
         size="md"
         material="tinted"
-        className="bg-accent text-background"
+        className="glass-resume-action bg-accent text-background"
         pendingLabel="Opening"
         successLabel="Resume"
         onAction={() => ensureRouteWarm(resumeHref)}

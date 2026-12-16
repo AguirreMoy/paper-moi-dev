@@ -9,7 +9,7 @@ tags:
   - Dotfiles
   - Zsh
   - Tmux
-  - Workflow
+  - workflow
   - AI
 description: "Why I switched back to Zsh from Fish, and how I finally perfected my Tmux setup for jumping between AI dev-sessions."
 linkedin_share: true

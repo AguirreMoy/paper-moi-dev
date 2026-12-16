@@ -7,10 +7,9 @@ featured: false
 draft: false
 tags:
   - Homelab
-  - Security
+  - security
   - Synology
   - NAS
-  - YOLO
 description: "A tale of hypocrisy, a broken RAID, and why the best time to encrypt your data was yesterday."
 linkedin_share: true
 ---

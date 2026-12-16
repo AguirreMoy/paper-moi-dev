@@ -1,0 +1,24 @@
+---
+import { ELSEWHERE } from "@/data/work";
+---
+
+<ul class="elsewhere m-0 grid list-none gap-3 p-0 sm:grid-cols-2">
+  {
+    ELSEWHERE.map(item => (
+      <li class="glass-card glass-panel list-none rounded-[22px] p-4 sm:p-5">
+        <a
+          href={item.href}
+          class="font-semibold text-foreground no-underline hover:text-accent"
+          {...(item.href.startsWith("http")
+            ? { target: "_blank", rel: "noopener noreferrer" }
+            : {})}
+        >
+          {item.label}
+        </a>
+        <p class="mt-1 mb-0 text-sm leading-relaxed opacity-80">
+          {item.detail}
+        </p>
+      </li>
+    ))
+  }
+</ul>

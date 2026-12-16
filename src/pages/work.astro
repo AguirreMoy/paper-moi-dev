@@ -1,0 +1,47 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import SelectedWork from "@/components/SelectedWork.astro";
+import Elsewhere from "@/components/Elsewhere.astro";
+import LinkButton from "@/components/LinkButton.astro";
+import { SELECTED_WORK } from "@/data/work";
+import { SITE } from "@/config";
+---
+
+<Layout
+  title={`Work | ${SITE.title}`}
+  description="Selected systems work across Google, Microsoft, Capital One, and the Naval Surface Warfare Center."
+>
+  <Header />
+  <Breadcrumb />
+  <main id="main-content" class="app-layout">
+    <section id="work" class="pb-10">
+      <h1 class="my-4 text-2xl font-bold tracking-wider sm:text-3xl">
+        Selected work
+      </h1>
+      <p class="mb-8 max-w-2xl leading-relaxed opacity-90">
+        Signature projects from production systems work — control planes,
+        platform migrations, security automation, and combat-systems tooling.
+        For the full chronology, see the
+        <LinkButton
+          href="/resume/"
+          class="underline decoration-dashed underline-offset-4 hover:text-accent"
+        >
+          resume
+        </LinkButton>.
+      </p>
+      <SelectedWork items={SELECTED_WORK} />
+    </section>
+
+    <section id="elsewhere" class="border-t border-border pt-10 pb-16">
+      <h2 class="mb-4 text-2xl font-semibold tracking-wide">Elsewhere</h2>
+      <p class="mb-6 max-w-2xl leading-relaxed opacity-90">
+        Public trails outside the resume: code, writing, and how to reach me.
+      </p>
+      <Elsewhere />
+    </section>
+  </main>
+  <Footer />
+</Layout>

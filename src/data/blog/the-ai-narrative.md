@@ -7,10 +7,9 @@ featured: false
 draft: false
 tags:
   - AI
-  - careergrowth
+  - career-growth
   - teamwork
   - productivity
-  - linkedin
 description: "Why 'closet' AI usage is holding your team back—and how to start narrating your AI-powered workflows for the greater good."
 linkedin_share: true
 ---

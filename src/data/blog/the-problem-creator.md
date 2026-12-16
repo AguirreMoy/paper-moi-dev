@@ -6,11 +6,10 @@ postSlug: the-fire-starter
 featured: false
 draft: false
 tags:
-  - career
+  - career-growth
   - AI
-  - softwareengineering
+  - software-engineering
   - humor
-  - linkedin
 description: "In the age of AI, everyone is a solver. But it takes a human touch to ignite the high-stakes fires that actually matter."
 linkedin_share: true
 ---

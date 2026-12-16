@@ -25,11 +25,17 @@ const isActive = (path: string) => {
 };
 
 const glassNavItems = [
+  { href: "/work", label: "Work" },
+  { href: "/about", label: "About" },
   { href: "/posts", label: "Posts" },
-  { href: "/resume", label: "Resume" },
 ];
 
-const glassMoreItems = [{ href: "/tags", label: "Tags" }];
+const glassMoreItems = [
+  { href: "/resume", label: "Resume" },
+  { href: "/tags", label: "Tags" },
+  { href: "/philosophies", label: "Philosophies" },
+  { href: "/beyond-tech", label: "Beyond tech" },
+];
 ---
 
 <a
@@ -84,18 +90,28 @@ const glassMoreItems = [{ href: "/tags", label: "Tags" }];
         ]}
       >
         <li class="col-span-2">
+          <a href="/work" class:list={{ "active-nav": isActive("/work") }}>
+            Work
+          </a>
+        </li>
+        <li class="col-span-2">
+          <a href="/about" class:list={{ "active-nav": isActive("/about") }}>
+            About
+          </a>
+        </li>
+        <li class="col-span-2">
           <a href="/posts" class:list={{ "active-nav": isActive("/posts") }}>
             Posts
           </a>
         </li>
         <li class="col-span-2">
-          <a href="/tags" class:list={{ "active-nav": isActive("/tags") }}>
-            Tags
+          <a href="/resume" class:list={{ "active-nav": isActive("/resume") }}>
+            Resume
           </a>
         </li>
         <li class="col-span-2">
-          <a href="/resume" class:list={{ "active-nav": isActive("/resume") }}>
-            Resume
+          <a href="/tags" class:list={{ "active-nav": isActive("/tags") }}>
+            Tags
           </a>
         </li>
         {

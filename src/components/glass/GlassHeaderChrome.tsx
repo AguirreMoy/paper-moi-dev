@@ -204,13 +204,15 @@ export default function GlassHeaderChrome({
     return normalized === target || normalized.startsWith(`${target}/`);
   };
 
-  const menuNavItems = [...items, ...moreItems];
+  // Primary links stay in the header (including a compact second row on
+  // narrow screens). More is only secondary destinations + theme.
+  const menuNavItems = moreItems;
 
   return (
     <div className="glass-header-chrome flex items-center gap-2 sm:gap-3">
       <nav
         aria-label="Primary"
-        className="glass-primary-nav hidden items-center gap-1 min-[480px]:flex sm:gap-2"
+        className="glass-primary-nav flex items-center gap-1 sm:gap-2"
       >
         {items.map(item => (
           <a
@@ -251,7 +253,13 @@ export default function GlassHeaderChrome({
           </GlassMenuTrigger>
         </GlassButtonGroup>
 
-        <GlassMenuContent align="end" side="bottom" className="z-50">
+        <GlassMenuContent
+          align="end"
+          side="bottom"
+          sideOffset={14}
+          collisionPadding={24}
+          className="glass-more-menu z-[80] !p-2"
+        >
           {menuNavItems.map(item => (
             <GlassMenuItem
               key={item.href}

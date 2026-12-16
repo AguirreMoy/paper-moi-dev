@@ -7,9 +7,9 @@ featured: true
 draft: false
 tags:
   - kubernetes
-  - aks
-  - azure
-  - prometheus
+  - AKS
+  - Azure
+  - Prometheus
 description: "A Hands-On Guide to Monitoring Kubernetes with Azure AKS using Kube-State-Metrics and Prometheus."
 ---
 

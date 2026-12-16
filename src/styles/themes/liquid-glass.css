@@ -373,11 +373,22 @@ html[data-skin="liquid-glass"] a[href^="/tags/"] {
 }
 
 /* Search UI (pagefind) sits nicer on glass */
+html[data-skin="liquid-glass"] #pagefind-search {
+  --pagefind-ui-border-radius: 999px;
+}
+
+html[data-skin="liquid-glass"] #pagefind-search .pagefind-ui__form {
+  overflow: visible;
+}
+
 html[data-skin="liquid-glass"] #pagefind-search .pagefind-ui__search-input {
   background: var(--glass-fill-strong) !important;
   border: 1px solid var(--border) !important;
   border-radius: 999px !important;
   color: var(--foreground) !important;
+  height: 3.25rem !important;
+  padding-inline: 3rem 3.25rem !important;
+  font-size: 1rem !important;
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
 }
@@ -387,6 +398,38 @@ html[data-skin="liquid-glass"]
   .pagefind-ui__search-input::placeholder {
   color: color-mix(in oklab, var(--foreground) 55%, transparent);
   opacity: 1;
+}
+
+/* Pin clear + magnifier to the input row (not 50% of form+results) */
+html[data-skin="liquid-glass"] #pagefind-search .pagefind-ui__search-clear {
+  top: 0.5rem !important;
+  right: 0.4rem !important;
+  height: 2.25rem !important;
+  width: 2.25rem !important;
+  padding: 0 !important;
+  border-radius: 999px !important;
+  background: color-mix(in oklab, var(--foreground) 8%, transparent) !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+  display: grid !important;
+  place-items: center;
+  color: var(--foreground) !important;
+  z-index: 2;
+}
+
+html[data-skin="liquid-glass"]
+  #pagefind-search
+  .pagefind-ui__search-clear::before {
+  content: "×";
+  font-size: 1.25rem;
+  line-height: 1;
+  font-weight: 500;
+  opacity: 0.75;
+}
+
+html[data-skin="liquid-glass"] #pagefind-search .pagefind-ui__form::before {
+  top: 1.05rem !important;
+  left: 1.1rem !important;
 }
 
 html[data-skin="liquid-glass"] #pagefind-search .pagefind-ui__result-title a {

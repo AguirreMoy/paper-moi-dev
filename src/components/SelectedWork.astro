@@ -57,16 +57,3 @@ const visible = teaser ? items.slice(0, 3) : items;
     ))
   }
 </ul>
-
-{
-  teaser && items.length > 3 && (
-    <p class="mt-6 mb-0">
-      <LinkButton
-        href="/work/"
-        class="underline decoration-dashed underline-offset-4 hover:text-accent"
-      >
-        All selected work →
-      </LinkButton>
-    </p>
-  )
-}

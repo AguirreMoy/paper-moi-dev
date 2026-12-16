@@ -206,11 +206,13 @@ export default function GlassHeaderChrome({
     );
   };
 
+  const menuNavItems = [...items, ...moreItems];
+
   return (
     <div className="glass-header-chrome flex items-center gap-2 sm:gap-3">
       <nav
         aria-label="Primary"
-        className="glass-primary-nav flex items-center gap-1 sm:gap-2"
+        className="glass-primary-nav hidden items-center gap-1 min-[480px]:flex sm:gap-2"
       >
         {items.map(item => (
           <a
@@ -252,7 +254,7 @@ export default function GlassHeaderChrome({
         </GlassButtonGroup>
 
         <GlassMenuContent align="end" side="bottom" className="z-50">
-          {moreItems.map(item => (
+          {menuNavItems.map(item => (
             <GlassMenuItem
               key={item.href}
               onSelect={() => {
@@ -272,7 +274,7 @@ export default function GlassHeaderChrome({
             </GlassMenuItem>
           ) : null}
 
-          {(moreItems.length > 0 || archivesHref) && <GlassMenuSeparator />}
+          {(menuNavItems.length > 0 || archivesHref) && <GlassMenuSeparator />}
 
           <GlassMenuGroup>
             <GlassMenuLabel>Theme</GlassMenuLabel>

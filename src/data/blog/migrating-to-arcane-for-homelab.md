@@ -10,7 +10,6 @@ tags:
   - docker
   - infrastructure-as-code
   - devops
-  - linkedin
 description: "Why I finally ditched Portainer for Arcane to bring true Infrastructure as Code (IaC) to my homelab container management."
 linkedin_share: true
 ---

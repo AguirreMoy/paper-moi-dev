@@ -28,8 +28,8 @@ export default function GlassPostList({ posts }: Props) {
               <p className="m-0 text-lg font-semibold text-foreground transition-colors group-hover:text-accent sm:text-xl">
                 {post.title}
               </p>
-              <p className="m-0 mt-1.5 text-sm opacity-60">{post.dateLabel}</p>
-              <p className="mt-3 mb-0 text-sm leading-relaxed opacity-80">
+              <p className="glass-meta m-0 mt-1.5 text-sm">{post.dateLabel}</p>
+              <p className="glass-excerpt mt-3 mb-0 text-sm leading-relaxed">
                 {post.description}
               </p>
             </GlassCard>

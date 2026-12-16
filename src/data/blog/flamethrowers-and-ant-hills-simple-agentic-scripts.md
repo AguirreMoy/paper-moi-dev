@@ -6,10 +6,10 @@ postSlug: flamethrowers-and-ant-hills-simple-agentic-scripts
 featured: true
 draft: false
 tags:
-  - ai
-  - obsidian
-  - docker
+  - AI
   - automation
+  - docker
+  - Obsidian
 description: "Do you really need full agentic solutions? How I ditched my $20/mo Claude subscription for a $1/mo homelab script that runs my life."
 linkedin_share: true
 ---

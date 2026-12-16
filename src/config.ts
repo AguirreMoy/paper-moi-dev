@@ -4,7 +4,7 @@ export const SITE = {
   website: "https://moi.dev/",
   author: "Moises Aguirre",
   profile: "https://github.com/AguirreMoy",
-  desc: "Software engineer at Google building distributed control plane APIs in Go. Writing about systems, AI workflows, and shipping.",
+  desc: "Software engineer at Google building distributed control plane APIs in Go for Cloud Lustre. Selected work, writing on systems and shipping.",
   title: "Moises Aguirre",
   ogImage: "og.png",
   lightAndDarkMode: true,

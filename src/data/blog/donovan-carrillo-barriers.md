@@ -8,7 +8,7 @@ draft: false
 tags:
   - inspiration
   - grit
-  - LatinoInTech
+  - latino-in-tech
 description: "How Olympic skater Donovan Carrillo's performance today and his history at a local mall rink inspires me to build greatness anywhere."
 linkedin_share: true
 ---

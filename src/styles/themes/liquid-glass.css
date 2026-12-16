@@ -156,12 +156,55 @@ html[data-skin="liquid-glass"] #top-nav-wrap {
 
 html[data-skin="liquid-glass"] .glass-header-chrome {
   min-height: 2.75rem;
+  flex: 1 1 auto;
+  min-width: 0;
+  justify-content: flex-end;
+}
+
+html[data-skin="liquid-glass"] .glass-primary-nav {
+  flex: 1 1 auto;
+  min-width: 0;
+  justify-content: flex-end;
+  flex-wrap: wrap;
 }
 
 html[data-skin="liquid-glass"] .glass-primary-nav a {
   min-height: 2.5rem;
   display: inline-flex;
   align-items: center;
+}
+
+/* Narrow phones: keep primary destinations out of the grow-menu */
+@media (max-width: 479px) {
+  html[data-skin="liquid-glass"] #top-nav-wrap {
+    flex-wrap: wrap;
+    row-gap: 0.15rem;
+  }
+
+  html[data-skin="liquid-glass"] .glass-header-chrome {
+    width: 100%;
+    flex: 1 0 100%;
+    justify-content: space-between;
+  }
+
+  html[data-skin="liquid-glass"] .glass-primary-nav {
+    order: 2;
+    flex: 1 1 auto;
+    justify-content: flex-start;
+    gap: 0.15rem;
+  }
+
+  html[data-skin="liquid-glass"] .glass-primary-nav a {
+    min-height: 2rem;
+    padding-inline: 0.45rem;
+    font-size: 0.8125rem;
+  }
+
+  html[data-skin="liquid-glass"]
+    .glass-header-chrome
+    > :not(.glass-primary-nav) {
+    margin-inline-start: auto;
+  }
 }
 
 html[data-skin="liquid-glass"] #top-nav-wrap > a {
@@ -326,8 +369,62 @@ html[data-skin="liquid-glass"] #search .pagefind-ui__search-input {
   background: var(--glass-fill-strong) !important;
   border: 1px solid var(--border) !important;
   border-radius: 999px !important;
+  color: var(--foreground) !important;
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
+}
+
+html[data-skin="liquid-glass"] #search .pagefind-ui__search-input::placeholder {
+  color: color-mix(in oklab, var(--foreground) 55%, transparent);
+  opacity: 1;
+}
+
+html[data-skin="liquid-glass"] #search .pagefind-ui__result-title a {
+  color: color-mix(in oklab, var(--accent) 72%, var(--foreground));
+}
+
+/* Post card meta — keep small text readable on frosted glass */
+html[data-skin="liquid-glass"] .glass-meta {
+  color: color-mix(in oklab, var(--foreground) 72%, transparent);
+}
+
+html[data-skin="liquid-glass"] .glass-excerpt {
+  color: color-mix(in oklab, var(--foreground) 88%, transparent);
+}
+
+html[data-skin="liquid-glass"][data-theme="dark"] .glass-meta {
+  color: color-mix(in oklab, var(--foreground) 78%, transparent);
+}
+
+html[data-skin="liquid-glass"][data-theme="dark"] .glass-excerpt {
+  color: color-mix(in oklab, var(--foreground) 90%, transparent);
+}
+
+/* Keep header chrome from clipping the More menu grow animation */
+html[data-skin="liquid-glass"] header,
+html[data-skin="liquid-glass"] #top-nav-wrap,
+html[data-skin="liquid-glass"] #nav-menu,
+html[data-skin="liquid-glass"] .glass-header-chrome {
+  overflow: visible;
+}
+
+/* Four primary links need a little more room before wrapping the top bar */
+@media (min-width: 480px) and (max-width: 639px) {
+  html[data-skin="liquid-glass"] .glass-primary-nav a {
+    padding-inline: 0.45rem;
+    font-size: 0.8125rem;
+  }
+}
+
+html[data-skin="liquid-glass"] .glass-more-menu {
+  max-width: min(18rem, calc(100vw - 1.5rem));
+  /* Beat kit `overflow: visible !important` so tall menus can scroll. */
+  max-height: min(70vh, 24rem);
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  padding-top: 0.65rem !important;
+  padding-bottom: 0.4rem !important;
 }
 
 /* Fallback when backdrop-filter is unavailable */

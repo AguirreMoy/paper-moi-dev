@@ -5,7 +5,8 @@ import { warmSweep } from "@/components/liquid-glass/glass-sweep";
 
 type Props = {
   resumeHref?: string;
-  postsHref?: string;
+  workHref?: string;
+  emailHref?: string;
 };
 
 const warmedRoutes = new Map<string, Promise<void>>();
@@ -58,11 +59,12 @@ const RESUME_SWEEP = ["#ff2d55", "#ff6b8a", "#ff9aa2", "#ffc4ce"] as const;
 
 /**
  * Hero CTAs — Resume keeps the kit Action Button + Sweep so soft-nav glass
- * stays intact; All Posts stays a plain glass link.
+ * stays intact; Work / Email stay plain glass links.
  */
 export default function GlassHeroActions({
   resumeHref = "/resume/",
-  postsHref = "/posts/",
+  workHref = "/work/",
+  emailHref = "mailto:moises@moi.dev",
 }: Props) {
   const wrap = useRef<HTMLDivElement>(null);
 
@@ -74,6 +76,7 @@ export default function GlassHeroActions({
     if (!host) return;
     host.dataset.resumeHydrated = "true";
     void ensureRouteWarm(resumeHref);
+    void ensureRouteWarm(workHref);
     const stopWarm = warmSweep(host, "top");
 
     let raf = 0;
@@ -88,7 +91,7 @@ export default function GlassHeroActions({
       stopWarm();
       if (raf) cancelAnimationFrame(raf);
     };
-  }, [resumeHref]);
+  }, [resumeHref, workHref]);
 
   return (
     <div ref={wrap} className="mt-5 flex flex-wrap items-center gap-3">
@@ -110,7 +113,10 @@ export default function GlassHeroActions({
         Resume
       </GlassActionButton>
       <GlassButton material="clear" size="md" asChild>
-        <a href={postsHref}>All Posts</a>
+        <a href={workHref}>Work</a>
+      </GlassButton>
+      <GlassButton material="clear" size="md" asChild>
+        <a href={emailHref}>Email me</a>
       </GlassButton>
     </div>
   );

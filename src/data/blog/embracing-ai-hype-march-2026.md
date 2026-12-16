@@ -7,7 +7,7 @@ featured: true
 draft: false
 tags:
   - AI
-  - careergrowth
+  - career-growth
   - productivity
   - modernization
   - ARM

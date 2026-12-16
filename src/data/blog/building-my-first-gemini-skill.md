@@ -6,11 +6,10 @@ postSlug: building-my-first-gemini-skill
 featured: false
 draft: false
 tags:
-  - Gemini
   - AI
-  - LinkedIn
+  - Gemini
+  - automation
   - JavaScript
-  - Automation
 description: "Lessons learned from bridging AI prompts with real-world APIs to automate LinkedIn sharing."
 linkedin_share: true
 ---

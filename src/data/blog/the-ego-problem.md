@@ -7,11 +7,11 @@ featured: false
 draft: false
 tags:
   - AI
-  - CareerGrowth
-  - Mindset
+  - career-growth
+  - mindset
   - DotNet
   - Microsoft
-  - Productivity
+  - productivity
 description: "AI adoption isn't just a technical hurdle—it's a personal one. Here's how I had to check my ego at the door to truly master the next layer of the stack."
 linkedin_share: true
 ---

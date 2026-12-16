@@ -3,7 +3,7 @@ author: Moises Aguirre
 pubDatetime: 2026-02-28T10:00:00Z
 title: "Practicing What I Preach: Migrating My Homelab from Portainer to Arcane"
 postSlug: migrating-to-arcane-for-homelab
-featured: true
+featured: false
 draft: false
 tags:
   - homelab

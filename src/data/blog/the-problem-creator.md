@@ -3,7 +3,7 @@ author: Moises Aguirre
 pubDatetime: 2026-02-24T10:00:00Z
 title: "I’m Not a Problem Solver. I’m a Professional Fire Starter."
 postSlug: the-fire-starter
-featured: true
+featured: false
 draft: false
 tags:
   - career

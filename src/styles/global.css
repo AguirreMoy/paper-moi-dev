@@ -4,28 +4,30 @@
 
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
-/* Paper skin (default) — classic AstroPaper palette */
+/* Paper skin (default) — classic AstroPaper palette with readable accent contrast */
 :root,
 html[data-theme="light"],
 html[data-skin="paper"][data-theme="light"] {
-  --background: #fff5f7;
-  --foreground: #4a4a4a;
-  --accent: #ff9aa2;
-  --muted: #f2e6e8;
-  --border: #ffdac1;
+  --background: #fff8f6;
+  --foreground: #2f2a2c;
+  --accent: #b8324f;
+  --muted: #f3e6e8;
+  --border: #e8c4b8;
 }
 
 html[data-theme="dark"],
 html[data-skin="paper"][data-theme="dark"] {
   --background: #23212d;
   --foreground: #fdfcf0;
-  --accent: #ff6f91;
+  --accent: #ff8aa6;
   --muted: #4a3b42;
   --border: #d88a9a;
 }
 
 @theme inline {
-  --font-app: var(--font-google-sans-code);
+  --font-display: var(--font-google-sans-code);
+  --font-body: var(--font-source-sans);
+  --font-app: var(--font-body);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-accent: var(--accent);
@@ -44,6 +46,24 @@ html[data-skin="paper"][data-theme="dark"] {
   }
   body {
     @apply flex min-h-svh flex-col bg-background font-app text-foreground selection:bg-accent/75 selection:text-background;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  #top-nav-wrap > a,
+  #nav-menu,
+  .glass-primary-nav {
+    font-family: var(--font-display), ui-monospace, monospace;
+  }
+  code,
+  kbd,
+  samp,
+  pre,
+  .astro-code {
+    font-family: var(--font-display), ui-monospace, monospace;
   }
   a,
   button {

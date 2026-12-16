@@ -26,9 +26,10 @@ const isActive = (path: string) => {
 
 const glassNavItems = [
   { href: "/posts", label: "Posts" },
-  { href: "/tags", label: "Tags" },
   { href: "/resume", label: "Resume" },
 ];
+
+const glassMoreItems = [{ href: "/tags", label: "Tags" }];
 ---
 
 <a
@@ -54,8 +55,11 @@ const glassNavItems = [
     <a
       href="/"
       class="absolute py-1 text-xl leading-8 font-semibold whitespace-nowrap sm:static sm:my-auto sm:shrink-0 sm:text-xl sm:leading-none md:text-2xl"
+      title={SITE.title}
     >
-      {SITE.title}
+      <span class="skin-liquid-only max-[419px]:hidden">{SITE.title}</span>
+      <span class="skin-liquid-only hidden max-[419px]:inline">moi.dev</span>
+      <span class="skin-paper-only">{SITE.title}</span>
     </a>
     <nav
       id="nav-menu"
@@ -172,6 +176,7 @@ const glassNavItems = [
             <GlassHeaderChrome
               client:load
               items={glassNavItems}
+              moreItems={glassMoreItems}
               archivesHref={SITE.showArchives ? "/archives" : null}
             />
           </div>

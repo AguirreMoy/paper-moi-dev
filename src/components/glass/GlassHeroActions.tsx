@@ -1,114 +1,28 @@
-import { useEffect, useRef } from "react";
-import { navigate } from "astro:transitions/client";
-import { GlassActionButton, GlassButton } from "@/components/glass/liquidGlass";
-import { warmSweep } from "@/components/liquid-glass/glass-sweep";
+import { GlassButton } from "@/components/glass/liquidGlass";
 
 type Props = {
   resumeHref?: string;
   postsHref?: string;
 };
 
-const warmedRoutes = new Map<string, Promise<void>>();
-
-function ensureRouteWarm(href: string): Promise<void> {
-  const existing = warmedRoutes.get(href);
-  if (existing) return existing;
-  const task = fetch(href, { credentials: "same-origin" })
-    .then(res => res.text())
-    .then(() => undefined)
-    .catch(() => {
-      warmedRoutes.delete(href);
-    });
-  warmedRoutes.set(href, task);
-  return task;
-}
-
 /**
- * Run Astro's soft swap *inside* an already-open View Transition (the kit's
- * sweep). Astro's navigate() always calls document.startViewTransition; nesting
- * that aborts the zoom/ring. Temporarily stub it so updateDOM still runs.
- * Sweep canvases are persisted across the swap in glassRouting.ts.
- */
-async function softSwapInsideSweep(href: string): Promise<void> {
-  const doc = document as Document & {
-    startViewTransition: typeof document.startViewTransition;
-  };
-  const real = doc.startViewTransition.bind(document);
-  document.documentElement.setAttribute("data-sweep-turning", "");
-  doc.startViewTransition = ((update: () => void | Promise<void>) => {
-    const done = Promise.resolve().then(() => update());
-    return {
-      updateCallbackDone: done,
-      ready: done,
-      finished: done,
-      skipTransition: () => undefined,
-      types: new Set<string>(),
-    } as ViewTransition;
-  }) as typeof document.startViewTransition;
-  try {
-    await navigate(href);
-  } finally {
-    doc.startViewTransition = real;
-    document.documentElement.removeAttribute("data-sweep-turning");
-  }
-}
-
-/** Accent wave — deep → pale, as Sweep docs describe. */
-const RESUME_SWEEP = ["#ff2d55", "#ff6b8a", "#ff9aa2", "#ffc4ce"] as const;
-
-/**
- * Hero CTAs — Resume is the kit Action Button with Sweep (page color wave).
- * All Posts stays a plain glass link (one gooey Action Button per screen).
+ * Hero CTAs — solid primary Resume + clear All Posts.
+ * Uses plain GlassButtons (no split arrow droplet) for clearer UX.
  */
 export default function GlassHeroActions({
   resumeHref = "/resume/",
   postsHref = "/posts/",
 }: Props) {
-  const wrap = useRef<HTMLDivElement>(null);
-
-  // Warm shaders + target route immediately and replay any click that landed
-  // before hydration completed (while the button was still pre-droplet).
-  useEffect(() => {
-    const host =
-      wrap.current?.querySelector<HTMLButtonElement>("[data-glass-host]");
-    if (!host) return;
-    host.dataset.resumeHydrated = "true";
-    void ensureRouteWarm(resumeHref);
-    const stopWarm = warmSweep(host, "top");
-
-    let raf = 0;
-    if (host.dataset.resumePendingClick === "true") {
-      delete host.dataset.resumePendingClick;
-      raf = requestAnimationFrame(() => {
-        host.click();
-      });
-    }
-
-    return () => {
-      stopWarm();
-      if (raf) cancelAnimationFrame(raf);
-    };
-  }, [resumeHref]);
-
   return (
-    <div ref={wrap} className="mt-6 flex flex-wrap items-center gap-3">
-      <GlassActionButton
-        data-resume-action=""
-        size="md"
+    <div className="mt-5 flex flex-wrap items-center gap-3">
+      <GlassButton
         material="tinted"
+        size="md"
         className="bg-accent text-background"
-        pendingLabel="Opening"
-        successLabel="Resume"
-        onAction={() => ensureRouteWarm(resumeHref)}
-        sweep={{
-          // Full-page color wave (Sweep docs): gathers at the top, then crosses.
-          from: "top",
-          colors: RESUME_SWEEP,
-          change: () => softSwapInsideSweep(resumeHref),
-        }}
+        asChild
       >
-        Resume
-      </GlassActionButton>
+        <a href={resumeHref}>Resume</a>
+      </GlassButton>
       <GlassButton material="clear" size="md" asChild>
         <a href={postsHref}>All Posts</a>
       </GlassButton>

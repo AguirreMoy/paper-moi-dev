@@ -1,12 +1,12 @@
 import type { SkinId } from "@/themes/registry";
 
 export const SITE = {
-  website: "https://moi.dev/", // replace this with your deployed domain
+  website: "https://moi.dev/",
   author: "Moises Aguirre",
   profile: "https://github.com/AguirreMoy",
-  desc: "Personal blog and portfolio of Moises Aguirre, a Software Engineer at Google based in Seattle, WA.",
+  desc: "Software engineer at Google building distributed control plane APIs in Go. Writing about systems, AI workflows, and shipping.",
   title: "Moises Aguirre",
-  ogImage: "astropaper-og.jpg",
+  ogImage: "og.png",
   lightAndDarkMode: true,
   postPerIndex: 4,
   postPerPage: 4,
@@ -14,7 +14,7 @@ export const SITE = {
   showArchives: true,
   showBackButton: true, // show back button in post detail
   editPost: {
-    enabled: true,
+    enabled: false,
     text: "Edit page",
     url: "https://github.com/AguirreMoy/paper-moi-dev/edit/main/",
   },

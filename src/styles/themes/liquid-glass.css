@@ -174,23 +174,31 @@ html[data-skin="liquid-glass"] .glass-primary-nav a {
   align-items: center;
 }
 
-/* Narrow phones: brand + controls on row 1; primary links on a clean row 2 */
+/* Narrow phones: brand + controls on row 1; primary links on a clean row 2.
+   display:contents lifts chrome children into #top-nav-wrap's flex context. */
 @media (max-width: 479px) {
   html[data-skin="liquid-glass"] #top-nav-wrap {
     flex-wrap: wrap;
+    align-items: center;
     row-gap: 0.35rem;
   }
 
   html[data-skin="liquid-glass"] #top-nav-wrap > a {
+    order: 1;
     flex: 1 1 auto;
+    min-width: 0;
   }
 
+  html[data-skin="liquid-glass"] #nav-menu,
+  html[data-skin="liquid-glass"] .skin-liquid-only,
   html[data-skin="liquid-glass"] .glass-header-chrome {
-    width: 100%;
-    flex: 1 0 100%;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0.35rem 0.5rem;
+    display: contents;
+  }
+
+  html[data-skin="liquid-glass"] .glass-header-controls {
+    order: 1;
+    flex: 0 0 auto;
+    margin-inline-start: auto;
   }
 
   html[data-skin="liquid-glass"] .glass-primary-nav {
@@ -204,13 +212,6 @@ html[data-skin="liquid-glass"] .glass-primary-nav a {
     min-height: 2rem;
     padding-inline: 0.55rem;
     font-size: 0.8125rem;
-  }
-
-  html[data-skin="liquid-glass"]
-    .glass-header-chrome
-    > :not(.glass-primary-nav) {
-    order: 1;
-    margin-inline-start: auto;
   }
 }
 

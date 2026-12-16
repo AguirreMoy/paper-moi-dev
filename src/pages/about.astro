@@ -20,17 +20,17 @@ import { SITE } from "@/config";
       <h1 class="mb-6 text-2xl font-bold tracking-wide sm:text-3xl">About</h1>
 
       <div
-        class="not-prose mb-8 flex flex-col items-start gap-5 sm:flex-row sm:items-center"
+        class="not-prose mb-8 flex flex-col items-center gap-4 sm:flex-row sm:items-center sm:justify-start sm:gap-5"
       >
         <Image
           src={portrait}
           alt="Moises Aguirre smiling, wearing a black zip-up hoodie over a white t-shirt"
-          width={160}
-          height={160}
-          class="portrait-photo size-28 rounded-full object-cover shadow-md sm:size-36"
+          width={288}
+          height={288}
+          class="portrait-photo size-28 shrink-0 rounded-full object-cover shadow-md sm:size-36"
           densities={[1, 2]}
         />
-        <div>
+        <div class="min-w-0 text-center sm:text-start">
           <p class="m-0 text-lg font-semibold tracking-wide">Moises Aguirre</p>
           <p class="mt-1 mb-0 opacity-80">
             Software engineer · Seattle area ·

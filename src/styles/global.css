@@ -87,13 +87,21 @@ html[data-skin="paper"][data-theme="dark"] {
   @apply underline decoration-wavy decoration-2 underline-offset-8;
 }
 
-/* Paper skin: keep brand and nav from colliding */
+/* Paper skin: keep brand and nav from colliding; tighten desktop link spacing */
 html[data-skin="paper"] #top-nav-wrap > a {
   margin-inline-end: 0.75rem;
 }
 
+html[data-skin="paper"] #menu-items {
+  @apply sm:gap-x-2 md:gap-x-3;
+}
+
+html[data-skin="paper"] #menu-items > li > a {
+  @apply sm:whitespace-nowrap;
+}
+
 .portrait-photo {
-  @apply bg-muted;
+  @apply m-0 bg-muted;
 }
 
 /* Skin-gated UI: Paper chrome vs Liquid Glass WebGL chrome */

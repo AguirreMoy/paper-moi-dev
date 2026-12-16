@@ -6,7 +6,6 @@ import { warmSweep } from "@/components/liquid-glass/glass-sweep";
 type Props = {
   resumeHref?: string;
   workHref?: string;
-  emailHref?: string;
 };
 
 const warmedRoutes = new Map<string, Promise<void>>();
@@ -65,7 +64,6 @@ const RESUME_SWEEP = ["#ff2d55", "#ff6b8a", "#ff9aa2", "#ffc4ce"] as const;
 export default function GlassHeroActions({
   resumeHref = "/resume/",
   workHref = "/work/",
-  emailHref = "mailto:moises@moi.dev",
 }: Props) {
   const wrap = useRef<HTMLDivElement>(null);
 
@@ -95,8 +93,19 @@ export default function GlassHeroActions({
   }, [resumeHref, workHref]);
 
   return (
-    <div ref={wrap} className="mt-5 flex flex-wrap items-center gap-3">
-      <div className="glass-resume-wrap relative inline-flex">
+    <div
+      ref={wrap}
+      className="glass-hero-actions mt-5 flex flex-wrap items-center gap-3"
+    >
+      {/* Narrow screens: a single Resume pill. The sweep droplet is an unlabeled
+          arrow that wraps onto its own row. */}
+      <a
+        href={resumeHref}
+        className="glass-resume-mobile focus-outline inline-flex h-10 items-center justify-center rounded-full bg-accent px-5 text-sm font-semibold text-background no-underline sm:hidden"
+      >
+        Resume
+      </a>
+      <div className="glass-resume-wrap relative hidden sm:inline-flex">
         {/* Real link for progressive enhancement / middle-click / crawlers */}
         <a
           href={resumeHref}
@@ -149,14 +158,6 @@ export default function GlassHeroActions({
         className="glass-hero-link focus-outline"
       >
         <a href={workHref}>Work</a>
-      </GlassButton>
-      <GlassButton
-        material="clear"
-        size="md"
-        asChild
-        className="glass-hero-link focus-outline"
-      >
-        <a href={emailHref}>Email me</a>
       </GlassButton>
     </div>
   );

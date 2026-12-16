@@ -5,9 +5,10 @@
   .app-prose {
     @apply prose prose-lg max-w-none;
 
-    /* Post layout already renders the title — hide duplicate markdown H1. */
+    /* Post layout already renders the title. display:none drops the
+       markdown H1 from the accessibility tree (sr-only still announces it). */
     &#article > h1:first-child {
-      @apply sr-only;
+      @apply hidden;
     }
 
     h1,

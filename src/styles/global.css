@@ -87,6 +87,15 @@ html[data-skin="paper"][data-theme="dark"] {
   @apply underline decoration-wavy decoration-2 underline-offset-8;
 }
 
+/* Paper skin: keep brand and nav from colliding */
+html[data-skin="paper"] #top-nav-wrap > a {
+  margin-inline-end: 0.75rem;
+}
+
+.portrait-photo {
+  @apply bg-muted;
+}
+
 /* Skin-gated UI: Paper chrome vs Liquid Glass WebGL chrome */
 html:not([data-skin="liquid-glass"]) .skin-liquid-only {
   display: none !important;

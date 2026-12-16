@@ -1,0 +1,130 @@
+---
+import { Image } from "astro:assets";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import LinkButton from "@/components/LinkButton.astro";
+import portrait from "@/assets/images/portrait.jpg";
+import { SITE } from "@/config";
+---
+
+<Layout
+  title={`About | ${SITE.title}`}
+  description="Moises Aguirre — software engineer at Google building distributed control plane APIs in Go for Cloud Lustre. Based in the Seattle area."
+>
+  <Header />
+  <Breadcrumb />
+  <main id="main-content" class="app-layout">
+    <section id="about" class="app-prose mb-28 max-w-app prose-img:border-0">
+      <h1 class="mb-6 text-2xl font-bold tracking-wide sm:text-3xl">About</h1>
+
+      <div
+        class="not-prose mb-8 flex flex-col items-start gap-5 sm:flex-row sm:items-center"
+      >
+        <Image
+          src={portrait}
+          alt="Moises Aguirre smiling, wearing a black zip-up hoodie over a white t-shirt"
+          width={160}
+          height={160}
+          class="portrait-photo size-28 rounded-full object-cover shadow-md sm:size-36"
+          densities={[1, 2]}
+        />
+        <div>
+          <p class="m-0 text-lg font-semibold tracking-wide">Moises Aguirre</p>
+          <p class="mt-1 mb-0 opacity-80">
+            Software engineer · Seattle area ·
+            <LinkButton
+              href="mailto:moises@moi.dev"
+              class="underline decoration-dashed underline-offset-4 hover:text-accent"
+            >
+              moises@moi.dev
+            </LinkButton>
+          </p>
+        </div>
+      </div>
+
+      <p>I'm a software engineer building distributed systems for the cloud.</p>
+      <p>
+        At <strong>Google</strong>, I work on control plane APIs in Go for Cloud
+        Lustre, the managed parallel file system behind high-throughput AI/ML
+        workloads. Before that I spent time at <strong>Microsoft</strong>
+        migrating Defender for Endpoint onto ARM64 and Kubernetes, at
+        <strong>Capital One</strong> automating cloud security with Amazon Macie,
+        and at the <strong>Naval Surface Warfare Center</strong> building analysis
+        tooling for AEGIS and LCS combat systems.
+      </p>
+      <p>
+        I care about systems that are boring in production: clear APIs,
+        measurable performance, and automation that removes toil instead of
+        inventing new kinds of it. On this site I write about infrastructure, AI
+        workflows, and the craft of shipping — including the messy homelab
+        experiments that keep me honest.
+      </p>
+
+      <h2>What this site is for</h2>
+      <ul>
+        <li>
+          A concise look at
+          <LinkButton
+            href="/work/"
+            class="underline decoration-dashed underline-offset-4 hover:text-accent"
+          >
+            selected work
+          </LinkButton>
+          and my
+          <LinkButton
+            href="/resume/"
+            class="underline decoration-dashed underline-offset-4 hover:text-accent"
+          >
+            resume
+          </LinkButton>
+        </li>
+        <li>Writing that stays close to how I actually build</li>
+        <li>
+          A straightforward way to
+          <LinkButton
+            href="mailto:moises@moi.dev"
+            class="underline decoration-dashed underline-offset-4 hover:text-accent"
+          >
+            reach me
+          </LinkButton>
+        </li>
+      </ul>
+
+      <h2>Elsewhere</h2>
+      <ul>
+        <li>
+          <a href="https://github.com/AguirreMoy">GitHub</a>
+        </li>
+        <li>
+          <a href="https://www.linkedin.com/in/moises-aguirre">LinkedIn</a>
+        </li>
+        <li>
+          <a href="mailto:moises@moi.dev">Email</a> — moises@moi.dev
+        </li>
+        <li>
+          <LinkButton
+            href="/philosophies/"
+            class="underline decoration-dashed underline-offset-4 hover:text-accent"
+          >
+            Philosophies
+          </LinkButton>
+          ·
+          <LinkButton
+            href="/beyond-tech/"
+            class="underline decoration-dashed underline-offset-4 hover:text-accent"
+          >
+            Beyond technology
+          </LinkButton>
+        </li>
+      </ul>
+
+      <p>
+        If you want the shorter version: I ship distributed systems, I write
+        when something taught me something, and I'm always happy to talk shop.
+      </p>
+    </section>
+  </main>
+  <Footer />
+</Layout>

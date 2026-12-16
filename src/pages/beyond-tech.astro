@@ -1,0 +1,117 @@
+---
+import { Image } from "astro:assets";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import LinkButton from "@/components/LinkButton.astro";
+import worldsCard from "@/assets/images/worlds-card.jpg";
+import { SITE } from "@/config";
+---
+
+<Layout
+  title={`Beyond technology | ${SITE.title}`}
+  description="People, place, and practice beyond the day job — Latino in tech, homelab grit, AI craft, and League since 2013."
+>
+  <Header />
+  <Breadcrumb />
+  <main id="main-content" class="app-layout">
+    <section id="about" class="app-prose mb-28 max-w-app prose-img:border-0">
+      <h1 class="mb-6 text-2xl font-bold tracking-wide sm:text-3xl">
+        Beyond technology
+      </h1>
+
+      <p>
+        Software is the day job. The rest of the stack is people, place, and
+        practice.
+      </p>
+
+      <h2>Roots and representation</h2>
+      <p>
+        I'm Latino in tech, and stories like
+        <LinkButton
+          href="/posts/donovan-carrillo-barriers/"
+          class="underline decoration-dashed underline-offset-4 hover:text-accent"
+        >
+          Donovan Carrillo's path from a mall rink to Olympic ice
+        </LinkButton>
+        hit close to home. You don't always get the nicest facilities — you get grit,
+        reps, and a refusal to wait for perfect conditions.
+      </p>
+
+      <h2>Homelab as a gym</h2>
+      <p>
+        Outside work I run a small homelab: containers, storage, encryption, and
+        the occasional YOLO migration. It's where I rehearse infrastructure
+        discipline without a pager. When I write about ditching Portainer for
+        Arcane or finally encrypting a NAS, that's the gym talking — not a
+        product pitch.
+      </p>
+
+      <h2>AI as a craft tool</h2>
+      <p>
+        I use AI heavily in workflows, but I care more about judgment than
+        demos. The interesting question isn't "will AI replace engineers?" —
+        it's whether we stay curious enough to redesign how we ship when the
+        tools change.
+      </p>
+
+      <h2>Games, grit, and side quests</h2>
+      <p>
+        I've been playing League since 2013 — Top lane, Tahm Kench main, Worlds
+        season hype and all. It's not on the resume, but the competitive loop
+        (reps, review, adapt) is the same muscle I use at work.
+      </p>
+      <figure class="not-prose my-6">
+        <Image
+          src={worldsCard}
+          alt="Moises Aguirre Worlds 2026 fan player card — MOY, Top lane, Tahm Kench main, playing since 2013"
+          width={360}
+          class="mx-auto max-w-full rounded-2xl shadow-md"
+          densities={[1, 2]}
+        />
+        <figcaption class="mt-2 text-center text-sm opacity-70">
+          Worlds 2026 fan card — because not everything has to be a control
+          plane.
+        </figcaption>
+      </figure>
+
+      <h2>Seattle, shipping, and saying hello</h2>
+      <p>
+        I'm based in the Seattle area. If you want to talk systems, platform
+        migrations, or weirdly satisfying automation,
+        <LinkButton
+          href="mailto:moises@moi.dev"
+          class="underline decoration-dashed underline-offset-4 hover:text-accent"
+        >
+          email me
+        </LinkButton>
+        or find me on
+        <a href="https://www.linkedin.com/in/moises-aguirre">LinkedIn</a>.
+      </p>
+      <p>
+        For how I think about building, see
+        <LinkButton
+          href="/philosophies/"
+          class="underline decoration-dashed underline-offset-4 hover:text-accent"
+        >
+          Philosophies
+        </LinkButton>. For the professional trail, see
+        <LinkButton
+          href="/work/"
+          class="underline decoration-dashed underline-offset-4 hover:text-accent"
+        >
+          Work
+        </LinkButton>
+        and the
+        <LinkButton
+          href="/resume/"
+          class="underline decoration-dashed underline-offset-4 hover:text-accent"
+        >
+          resume
+        </LinkButton>.
+      </p>
+    </section>
+  </main>
+  <Footer />
+</Layout>

@@ -37,7 +37,7 @@ const glassPosts = page.data.map(entry => ({
   href: getPath(entry.id, entry.filePath),
   title: entry.data.title,
   description: entry.data.description,
-  dateLabel: dayjs(entry.data.pubDatetime).format("DD MMM, YYYY"),
+  dateLabel: dayjs(entry.data.pubDatetime).format("D MMM, YYYY"),
 }));
 ---
 

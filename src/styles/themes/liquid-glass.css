@@ -174,35 +174,42 @@ html[data-skin="liquid-glass"] .glass-primary-nav a {
   align-items: center;
 }
 
-/* Narrow phones: keep primary destinations out of the grow-menu */
+/* Narrow phones: brand + controls on row 1; primary links on a clean row 2 */
 @media (max-width: 479px) {
   html[data-skin="liquid-glass"] #top-nav-wrap {
     flex-wrap: wrap;
-    row-gap: 0.15rem;
+    row-gap: 0.35rem;
+  }
+
+  html[data-skin="liquid-glass"] #top-nav-wrap > a {
+    flex: 1 1 auto;
   }
 
   html[data-skin="liquid-glass"] .glass-header-chrome {
     width: 100%;
     flex: 1 0 100%;
+    flex-wrap: wrap;
     justify-content: space-between;
+    gap: 0.35rem 0.5rem;
   }
 
   html[data-skin="liquid-glass"] .glass-primary-nav {
     order: 2;
-    flex: 1 1 auto;
+    flex: 1 0 100%;
     justify-content: flex-start;
-    gap: 0.15rem;
+    gap: 0.2rem;
   }
 
   html[data-skin="liquid-glass"] .glass-primary-nav a {
     min-height: 2rem;
-    padding-inline: 0.45rem;
+    padding-inline: 0.55rem;
     font-size: 0.8125rem;
   }
 
   html[data-skin="liquid-glass"]
     .glass-header-chrome
     > :not(.glass-primary-nav) {
+    order: 1;
     margin-inline-start: auto;
   }
 }
@@ -365,7 +372,7 @@ html[data-skin="liquid-glass"] a[href^="/tags/"] {
 }
 
 /* Search UI (pagefind) sits nicer on glass */
-html[data-skin="liquid-glass"] #search .pagefind-ui__search-input {
+html[data-skin="liquid-glass"] #pagefind-search .pagefind-ui__search-input {
   background: var(--glass-fill-strong) !important;
   border: 1px solid var(--border) !important;
   border-radius: 999px !important;
@@ -374,13 +381,32 @@ html[data-skin="liquid-glass"] #search .pagefind-ui__search-input {
   backdrop-filter: blur(14px);
 }
 
-html[data-skin="liquid-glass"] #search .pagefind-ui__search-input::placeholder {
+html[data-skin="liquid-glass"]
+  #pagefind-search
+  .pagefind-ui__search-input::placeholder {
   color: color-mix(in oklab, var(--foreground) 55%, transparent);
   opacity: 1;
 }
 
-html[data-skin="liquid-glass"] #search .pagefind-ui__result-title a {
+html[data-skin="liquid-glass"] #pagefind-search .pagefind-ui__result-title a {
   color: color-mix(in oklab, var(--accent) 72%, var(--foreground));
+}
+
+/* Hero glass CTAs — match site dashed accent focus (kit defaults to blue ring) */
+html[data-skin="liquid-glass"] .glass-resume-link:focus-visible,
+html[data-skin="liquid-glass"] .glass-hero-link:focus-visible,
+html[data-skin="liquid-glass"] .glass-toolbar-focus:focus-visible {
+  outline: 2px dashed var(--accent) !important;
+  outline-offset: 3px;
+}
+
+html[data-skin="liquid-glass"] .glass-resume-wrap {
+  isolation: isolate;
+}
+
+html[data-skin="liquid-glass"] .portrait-photo {
+  border: 2px solid color-mix(in oklab, var(--border) 70%, white);
+  box-shadow: var(--glass-shadow);
 }
 
 /* Post card meta — keep small text readable on frosted glass */

@@ -238,16 +238,21 @@ export default function GlassHeaderChrome({
           </GlassButtonGroupItem>
           <GlassButtonGroupSeparator />
           <GlassButtonGroupItem
-            className="px-0"
+            className="glass-toolbar-focus px-0"
             aria-label={modeLabel}
             title={modeLabel}
+            tabIndex={0}
             onClick={toggleColor}
           >
             {modeIcon}
           </GlassButtonGroupItem>
           <GlassButtonGroupSeparator />
           <GlassMenuTrigger asChild>
-            <GlassButtonGroupItem aria-label="More" className="px-0">
+            <GlassButtonGroupItem
+              aria-label="More"
+              className="glass-toolbar-focus px-0"
+              tabIndex={0}
+            >
               <EllipsisIcon />
             </GlassButtonGroupItem>
           </GlassMenuTrigger>

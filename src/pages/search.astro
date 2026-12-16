@@ -68,8 +68,14 @@ const backUrl = SITE.showBackButton ? `${Astro.url.pathname}` : "/";
       }
 
       // Reset search param if search input is cleared
-      const searchInput = document.querySelector(".pagefind-ui__search-input");
+      const searchInput = document.querySelector(
+        ".pagefind-ui__search-input"
+      ) as HTMLInputElement | null;
       const clearButton = document.querySelector(".pagefind-ui__search-clear");
+      if (searchInput) {
+        searchInput.setAttribute("aria-label", "Search posts");
+        searchInput.setAttribute("id", "site-search-input");
+      }
       searchInput?.addEventListener("input", resetSearchParam);
       clearButton?.addEventListener("click", resetSearchParam);
 
@@ -112,6 +118,12 @@ const backUrl = SITE.showBackButton ? `${Astro.url.pathname}` : "/";
     input {
       font-weight: 400;
       border: 1px solid var(--border);
+      color: var(--foreground);
+    }
+
+    input::placeholder {
+      color: color-mix(in oklab, var(--foreground) 55%, transparent);
+      opacity: 1;
     }
 
     input:focus-visible {

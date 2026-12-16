@@ -70,12 +70,13 @@ const structuredData = pubDatetime
 <!doctype html>
 <html
   dir={SITE.dir}
-  lang=`${SITE.lang ?? "en"}`
-  class={`${scrollSmooth && "scroll-smooth"}`}
+  lang={SITE.lang ?? "en"}
+  class:list={[scrollSmooth && "scroll-smooth"]}
 >
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/svg+xml" href="/favicon-icon.svg" />
     <link
       rel="icon"
@@ -90,6 +91,7 @@ const structuredData = pubDatetime
       media="(prefers-color-scheme: dark)"
     />
     <link rel="mask-icon" href="/favicon-icon.svg" color="#ff9aa2" />
+    <meta property="og:type" content={pubDatetime ? "article" : "website"} />
     <link rel="canonical" href={canonicalURL} />
     <meta name="generator" content={Astro.generator} />
 
